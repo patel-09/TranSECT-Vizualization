@@ -1,6 +1,7 @@
 # TranSECT Project Visualizer
 Project Members:
 1. Kyle Shepard B00962444 (Juinor Dev)
+2. Cole Laing B00926416 (Junior Dev)
 
 
 ## Getting started

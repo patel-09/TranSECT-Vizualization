@@ -1,24 +1,48 @@
-import React, { useState } from 'react';
-import './App.css'; // Import CSS for styling
+import React, { useState, useEffect } from 'react';
+import './App.css';
 
 function App() {
     const [visualizations, setVisualizations] = useState([]);
 
-    const handleFileUpload = (event) => {
-        const files = Array.from(event.target.files); // Convert FileList to array
+    // Fetch existing visualizations on page load
+    useEffect(() => {
+        fetch("http://localhost:5001/images")
+            .then(response => response.json())
+            .then(data => {
+                console.log("Fetched Image URLs:", data);
+                if (Array.isArray(data)) {
+                    const validImages = data
+                        .filter(url => url && typeof url === "string" && url.startsWith("http")) // Remove invalid entries
+                        .map(url => url.trim()); // Ensure there are no spaces causing broken images
+                    setVisualizations(validImages);
+                }
+            })
+            .catch(error => console.error("Error fetching images:", error));
+    }, []);
+
+    // Handle file upload
+    const handleFileUpload = async (event) => {
+        const files = Array.from(event.target.files);
         if (!files || files.length === 0) return;
 
-        const newVisualizations = [];
-        files.forEach(file => {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                newVisualizations.push(e.target.result); // Store data URL
-                if (newVisualizations.length === files.length) {
-                    setVisualizations(prevVisualizations => [...prevVisualizations, ...newVisualizations]);
-                }
-            };
-            reader.readAsDataURL(file); // Read file as data URL
-        });
+        const formData = new FormData();
+        formData.append("image", files[0]); // Upload one image at a time
+
+        try {
+            const response = await fetch("http://localhost:5001/upload", {
+                method: "POST",
+                body: formData,
+            });
+
+            const result = await response.json();
+            console.log("Upload Response:", result);
+
+            if (result.url) {
+                setVisualizations(prev => [...prev, result.url]); // Add new image to state
+            }
+        } catch (error) {
+            console.error("Upload error:", error);
+        }
     };
 
     return (
@@ -31,28 +55,37 @@ function App() {
                 <input
                     type="file"
                     id="upload-button"
-                    multiple // Allow multiple file uploads
-                    accept="image/*" // Accept only image files (you can adjust this)
-                    style={{ display: 'none' }} // Hide default input
+                    accept="image/*"
+                    style={{ display: 'none' }}
                     onChange={handleFileUpload}
                 />
                 <label htmlFor="upload-button" className="upload-button">
-                    <i className="fas fa-upload"></i> Upload Visualizations
+                    Upload Visualizations
                 </label>
             </section>
 
             <section className="visualization-grid">
-                {visualizations.map((visualization, index) => (
-                    <div key={index} className="visualization-item">
-                        <img src={visualization} alt={`Visualization ${index + 1}`} className="visualization-image" />
-                    </div>
-                ))}
-                {visualizations.length === 0 && (
-                    <div className="empty-message">
-                        <p>No visualizations uploaded yet. Use the upload button above.</p>
-                    </div>
+                {visualizations.length > 0 ? (
+                    visualizations
+                        .filter((visualization) => visualization) // Remove empty values
+                        .map((visualization, index) => (
+                            <div key={index} className="visualization-item">
+                                <img
+                                    src={visualization}
+                                    alt={`Visualization ${index + 1}`}
+                                    className="visualization-image"
+                                    onError={(e) => {
+                                        console.warn("Broken image detected:", e.target.src);
+                                        e.target.parentNode.remove(); // Remove the parent div of the broken image
+                                    }}
+                                />
+                            </div>
+                        ))
+                ) : (
+                    <p className="empty-message">No visualizations uploaded yet.</p>
                 )}
             </section>
+
 
             <footer className="app-footer">
                 <p>© {new Date().getFullYear()} Visualization Dashboard. All rights reserved.</p>

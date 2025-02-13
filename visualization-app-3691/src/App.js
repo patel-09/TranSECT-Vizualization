@@ -4,7 +4,7 @@ import './App.css';
 function App() {
     const [visualizations, setVisualizations] = useState([]);
 
-    // Fetch existing visualizations on page load
+   
     useEffect(() => {
         fetch("http://localhost:5001/images")
             .then(response => response.json())
@@ -12,8 +12,8 @@ function App() {
                 console.log("Fetched Image URLs:", data);
                 if (Array.isArray(data)) {
                     const validImages = data
-                        .filter(url => url && typeof url === "string" && url.startsWith("http")) // Remove invalid entries
-                        .map(url => url.trim()); // Ensure there are no spaces causing broken images
+                        .filter(url => url && typeof url === "string" && url.startsWith("http")) 
+                        .map(url => url.trim()); 
                     setVisualizations(validImages);
                 }
             })
@@ -26,7 +26,7 @@ function App() {
         if (!files || files.length === 0) return;
 
         const formData = new FormData();
-        formData.append("image", files[0]); // Upload one image at a time
+        formData.append("image", files[0]); 
 
         try {
             const response = await fetch("http://localhost:5001/upload", {
@@ -38,7 +38,7 @@ function App() {
             console.log("Upload Response:", result);
 
             if (result.url) {
-                setVisualizations(prev => [...prev, result.url]); // Add new image to state
+                setVisualizations(prev => [...prev, result.url]); 
             }
         } catch (error) {
             console.error("Upload error:", error);
@@ -67,7 +67,7 @@ function App() {
             <section className="visualization-grid">
                 {visualizations.length > 0 ? (
                     visualizations
-                        .filter((visualization) => visualization) // Remove empty values
+                        .filter((visualization) => visualization) 
                         .map((visualization, index) => (
                             <div key={index} className="visualization-item">
                                 <img
@@ -76,7 +76,7 @@ function App() {
                                     className="visualization-image"
                                     onError={(e) => {
                                         console.warn("Broken image detected:", e.target.src);
-                                        e.target.parentNode.remove(); // Remove the parent div of the broken image
+                                        e.target.parentNode.remove(); 
                                     }}
                                 />
                             </div>

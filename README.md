@@ -1,7 +1,4 @@
 # TranSECT Project Visualizer
-Project Members:
-1. Kyle Shepard B00962444 (Juinor Dev)
-
 
 ## Getting started
 
@@ -94,4 +91,11 @@ For open source projects, say how it is licensed.
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
 
 ## Team members
-Jaxen B00964585
+1. Kyle Shepard B00962444 (Juinor Dev)
+2. Cole Laing B00926416 (Junior Dev)
+3. Jaxen Sellars B00964585 (Junior Dev)
+4. Lior Talesnik B00955480 (Junior Dev)
+5. Praanesh Sivakumar B00859817 (Senior Dev)
+6. Nithin Nedumparambil B00902010 (Senior Dev)
+7. Abhinav Chintalapudi B00906474 (Technical Director)
+8. Dhruvil Pechiwala B00882143 (Development Director)

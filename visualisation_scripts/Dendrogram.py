@@ -3,8 +3,7 @@ import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import dendrogram, linkage
 
 
-
-file_path = 'C:/Users/vsede/Downloads/General List (CSES-NS-Summary-Evaluations) (1).csv'
+file_path = "General List (CSES-NS-Summary-Evaluations).csv"
 data = pd.read_csv(file_path)
 
 

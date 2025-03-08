@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import PlotDisplay from './components/PlotDisplay';
 import './App.css';
 
 function App() {
     const [visualizations, setVisualizations] = useState([]);
+    const [activePlot, setActivePlot] = useState('scatter');
 
-   
     useEffect(() => {
         fetch("http://localhost:5001/images")
             .then(response => response.json())
@@ -86,6 +87,11 @@ function App() {
                 )}
             </section>
 
+            <div className="plot-controls">
+                <button onClick={() => setActivePlot('scatter')}>Scatter Plot</button>
+                <button onClick={() => setActivePlot('box')}>Box Plot</button>
+            </div>
+            <PlotDisplay plotType={activePlot} />
 
             <footer className="app-footer">
                 <p>© {new Date().getFullYear()} Visualization Dashboard. All rights reserved.</p>
@@ -95,3 +101,4 @@ function App() {
 }
 
 export default App;
+ 

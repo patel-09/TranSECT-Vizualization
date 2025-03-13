@@ -214,7 +214,7 @@ def create_sediment_bar_chart():
         fig = go.Figure()
 
         # Define correct color scale for regions
-        colors = px.colors.sequential.Plasma  # ✅ Use sequential color scale
+        colors = px.colors.sequential.Plasma  
 
         for i, region in enumerate(sediment_counts.columns):
             fig.add_trace(go.Bar(
@@ -296,7 +296,7 @@ def create_dendrogram_chart():
                 tickfont=dict(size=12), 
             ),
             yaxis=dict(autorange=True),  
-            margin=dict(l=50, r=50, t=100, b=200),  # ✅ Prevent labels from getting cut off
+            margin=dict(l=50, r=50, t=100, b=200), 
             height=700,
             showlegend=False
         )
@@ -304,5 +304,5 @@ def create_dendrogram_chart():
         return fig
 
     except Exception as e:
-        print(f"❌ Error in create_dendrogram_chart: {str(e)}")
+        print(f"Error in create_dendrogram_chart: {str(e)}")
         raise

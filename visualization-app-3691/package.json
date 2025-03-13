@@ -4,7 +4,8 @@
   "private": true,
   "dependencies": {
     "cra-template": "1.2.0",
-    "plotly.js": "^2.27.1",
+    "plotly.js": "^3.0.1",
+    "plotly.js-dist": "^3.0.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-plotly.js": "^2.6.0",
@@ -12,8 +13,8 @@
     "visualization-app-3691": "file:"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
+    "start": "react-scripts start --no-source-maps",
+    "build": "react-scripts build --no-source-maps",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

@@ -5,6 +5,7 @@ import numpy as np
 import plotly.graph_objects as go
 import plotly.figure_factory as ff
 from scipy.cluster.hierarchy import dendrogram, linkage
+import json
 
 
 # Define file path dynamically
@@ -305,4 +306,200 @@ def create_dendrogram_chart():
 
     except Exception as e:
         print(f"Error in create_dendrogram_chart: {str(e)}")
+        raise
+    
+def create_density_map():
+    """Creates an interactive density map of beaches"""
+    # Read data
+    file_path = "visualisation_scripts/General List (CSES-NS-Summary-Evaluations).csv"
+    df = pd.read_csv(file_path, na_values=[], keep_default_na=False)
+    
+    # Convert Beach width to numeric
+    df["Beach width"] = pd.to_numeric(df["Beach width"], errors="coerce")
+    
+    # Create interactive map using Scattermapbox instead of scatter_mapbox
+    fig = go.Figure()
+
+    for park_type in df['Park'].unique():
+        park_data = df[df['Park'] == park_type]
+        
+        fig.add_trace(go.Scattermapbox(
+            lat=park_data["Latitude"],
+            lon=park_data["Longitude"],
+            mode='markers',
+            marker=dict(
+                size=park_data["Beach width"]*2,
+                color=pd.factorize(park_data["CSES Label"])[0],
+                colorscale='Viridis',
+                showscale=True,
+                colorbar=dict(title="CSES Classification")
+            ),
+            text=park_data["Beach"],
+            hoverinfo='text',
+            name=park_type
+        ))
+
+    fig.update_layout(
+        title="Interactive Beach Map of Nova Scotia",
+        mapbox=dict(
+            style="open-street-map",
+            center=dict(lat=45, lon=-63),
+            zoom=7
+        ),
+        showlegend=True,
+        margin={"r":0,"t":30,"l":0,"b":0}
+    )
+
+    return fig
+
+def create_time_plot():
+    """Creates an interactive temperature and dew point plot"""
+    # Read data
+    Air_Temperature = pd.read_csv("visualisation_scripts/Date_Timeplot (4).csv")
+    Air_Temperature["Time"] = pd.to_datetime(Air_Temperature["Time"], format="%I:%M %p")
+    
+    # Convert temperature columns
+    for col in ["Temperature(C)", "Dew Point (C)"]:
+        Air_Temperature[col] = Air_Temperature[col].str.replace("°C", "").astype(float)
+    
+    # Create interactive plot
+    fig = go.Figure()
+    
+    fig.add_trace(go.Scatter(
+        x=Air_Temperature["Time"],
+        y=Air_Temperature["Temperature(C)"],
+        name="Temperature (°C)",
+        mode='lines+markers'
+    ))
+    
+    fig.add_trace(go.Scatter(
+        x=Air_Temperature["Time"],
+        y=Air_Temperature["Dew Point (C)"],
+        name="Dew Point (°C)",
+        mode='lines+markers'
+    ))
+    
+    fig.update_layout(
+        title="Temperature & Dew Point Trend Throughout the Day",
+        xaxis_title="Time of Day",
+        yaxis_title="Temperature (°C) / Dew Point (°C)",
+        hovermode='x unified',
+        height=500
+    )
+    
+    return fig
+
+def create_text_table():
+    """Creates an interactive visualization of the text table data"""
+    # Read data
+    data = pd.read_csv('visualisation_scripts/General List (CSES-NS-Summary-Evaluations).csv')
+    columns = ['Region', 'Cliff height', 'Noise disturbance', 'Vegetation cover']
+    df = pd.DataFrame(data, columns=columns)
+
+    # Create two subplots
+    fig = go.Figure()
+
+    # Add scatter plot
+    fig.add_trace(go.Scatter(
+        x=df['Cliff height'],
+        y=df['Vegetation cover'],
+        mode='markers',
+        marker=dict(
+            color=pd.factorize(df['Region'])[0],
+            colorscale='Viridis',
+            showscale=True,
+            colorbar=dict(title='Region')
+        ),
+        text=df['Region'],
+        name='Beach Characteristics'
+    ))
+
+    # Update layout
+    fig.update_layout(
+        title='Beach Characteristics Interactive Visualization',
+        xaxis_title='Cliff Height',
+        yaxis_title='Vegetation Cover',
+        hovermode='closest'
+    )
+
+    return fig
+
+def create_sediment_plot():
+    """Creates an interactive sediment distribution plot"""
+    # Read data
+    file_path = "visualisation_scripts/General List (CSES-NS-Summary-Evaluations).csv"
+    df = pd.read_csv(file_path)
+    
+    # Extract and process data
+    df_filtered = df[['Beach', 'Region', 'Type of sediment']].dropna()
+    sediment_counts = df_filtered.groupby(['Type of sediment', 'Region'])['Beach'].nunique().unstack(fill_value=0)
+    
+    # Create interactive plot
+    fig = go.Figure()
+    
+    for region in sediment_counts.columns:
+        fig.add_trace(go.Bar(
+            name=region,
+            x=sediment_counts.index,
+            y=sediment_counts[region],
+            text=sediment_counts[region],
+            textposition='auto',
+        ))
+    
+    fig.update_layout(
+        title="Beaches by Sediment Type and Region",
+        xaxis_title="Type of Sediment",
+        yaxis_title="Number of Distinct Beaches",
+        barmode='group',
+        xaxis_tickangle=-45,
+        showlegend=True,
+        legend_title="Region",
+        height=600
+    )
+    
+    return fig
+
+def create_rose_diagram():
+    """Creates an interactive wind rose diagram using Plotly"""
+    try:
+        # Update the file path to be relative to the script location
+        file_path = os.path.join(os.path.dirname(__file__), "..", "data", "weather-everyday.json")
+        
+        with open(file_path, "r") as f:
+            data = json.load(f)
+
+        # Rest of the function remains the same
+        wind_dirs = [obs["winddirAvg"] for obs in data["observations"] if "winddirAvg" in obs]
+        num_bins = 12
+        bins = np.linspace(0, 360, num_bins + 1)
+        counts, _ = np.histogram(wind_dirs, bins=bins)
+        bin_centers = bins[:-1] + (bins[1] - bins[0])/2
+
+        fig = go.Figure()
+        
+        fig.add_trace(go.Barpolar(
+            r=counts,
+            theta=bin_centers,
+            width=30,
+            name='Wind Direction',
+            marker_color='cyan',
+            marker_line_color="black",
+            marker_line_width=1,
+            hovertemplate="Direction: %{theta}°<br>Count: %{r}<extra></extra>"
+        ))
+
+        fig.update_layout(
+            title="Interactive Wind Rose Diagram",
+            polar=dict(
+                angularaxis=dict(
+                    direction="clockwise",
+                    rotation=90
+                )
+            ),
+            showlegend=False
+        )
+
+        return fig
+    except Exception as e:
+        print(f"Error in create_rose_diagram: {str(e)}")
         raise

@@ -52,13 +52,68 @@ function App() {
 
 
             <section className="visualization-grid">
-                {filteredVisualizations.map(item => (
-                    <div key={item.plotType} className="visualization-item">
-                        <h2>{item.title}</h2>
-                        <PlotDisplay plotType={item.plotType} />
-                    </div>
-                ))}
+                {/* First Row */}
+                <div className="visualization-item">
+                    <h2>Scatter Plot</h2>
+                    <PlotDisplay plotType="scatter" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Box Plot</h2>
+                    <PlotDisplay plotType="box" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Litter Histogram</h2>
+                    <PlotDisplay plotType="litter" />
+                </div>
+
+                {/* Second Row */}
+                <div className="visualization-item">
+                    <h2>Beach Width by Region</h2>
+                    <PlotDisplay plotType="beach_width" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Dunes by Beach (Circular Plot)</h2>
+                    <PlotDisplay plotType="dunes" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Beaches by Sediment Type</h2>
+                    <PlotDisplay plotType="sediment" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Region Clustering (Dendrogram)</h2>
+                    <PlotDisplay plotType="dendrogram" />
+                </div>
+                <div className="visualization-item">
+                    <h2>Density Map</h2>
+                    <PlotDisplay plotType="density" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Temperature Trends</h2>
+                    <PlotDisplay plotType="time" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Beach Characteristics Table</h2>
+                    <PlotDisplay plotType="text" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Sediment Distribution</h2>
+                    <PlotDisplay plotType="sediment-distribution" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Wind Direction Analysis</h2>
+                    <PlotDisplay plotType="rose" />
+                </div>
             </section>
+
 
             <footer className="app-footer">
                 <p>© {new Date().getFullYear()} TranSECT Project Visualizer. All rights reserved.</p>

@@ -18,7 +18,12 @@ from visualisation_scripts.visualization_functions import (
     create_beach_width_bar_chart,
     create_dune_polar_chart,
     create_sediment_bar_chart,
-    create_dendrogram_chart
+    create_dendrogram_chart,
+    create_density_map,
+    create_rose_diagram,
+    create_text_table,
+    create_time_plot,
+    create_sediment_plot
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -93,6 +98,57 @@ def get_dendrogram_chart():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating dendrogram chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/density', methods=['GET'])
+def get_density_map():
+    """Returns the interactive density map"""
+    try:
+        fig = create_density_map()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating density map: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/rose', methods=['GET'])
+def get_rose_diagram():
+    try:
+        fig = create_rose_diagram()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating rose diagram: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/text', methods=['GET'])
+def get_text_table():
+    try:
+        fig = create_text_table()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating text table: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/sediment-distribution', methods=['GET'])
+def get_sediment_distribution():
+    try:
+        fig = create_sediment_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating sediment distribution: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/time', methods=['GET'])
+def get_time_plot():
+    try:
+        fig = create_time_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating time plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':

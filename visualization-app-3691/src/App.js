@@ -14,7 +14,8 @@ const plotKeywords = {
     time: "Time Series",
     text: "Table",
     "sediment-distribution": "Distribution",
-    rose: "Wind Rose"
+    rose: "Wind Rose", 
+    stream: "Stream Graph"
 };
 
 function App() {
@@ -126,6 +127,13 @@ function App() {
                         <PlotDisplay plotType="rose" />
                     </div>
                 ) : null}
+                {filterKeyword === "All" || plotKeywords["stream"] === filterKeyword ? (
+                    <div className="visualization-item">
+                        <h2>Stream Graph</h2>
+                        <PlotDisplay plotType="stream" />
+                    </div>
+                ) : null}
+
             </section>
 
             <footer className="app-footer">

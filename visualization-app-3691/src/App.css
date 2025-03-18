@@ -1,20 +1,21 @@
 /* App.css */
 .app-container {
-  font-family: 'Arial', sans-serif;
+  font-family: 'Arial', sans-serif !important; /* Force Arial font */
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  background-color: #f4f7f6; /* Light background */
-  color: #333; /* Darker text for readability */
+  min-height: 100vh; /* Ensure the container takes up at least the viewport height */
+  background: linear-gradient(135deg, #e6f0fa, #d0e8f2) !important; /* Force gradient */
+  color: #000000 !important; /* Force black text */
   padding: 20px;
   max-width: 100%;
   width: 95%;
   margin: auto;
+  position: relative; /* Ensure proper positioning context */
 }
 
 .app-header {
-  background-color: #3498db; /* Blue header */
-  color: white;
+  background-color: transparent;
+  color: #000000 !important; /* Ensure black text */
   padding: 2rem 0;
   text-align: center;
   margin-bottom: 2rem;
@@ -23,11 +24,13 @@
 .app-header h1 {
   margin-bottom: 0.5rem;
   font-size: 2.5rem;
+  color: #000000 !important; /* Ensure black text for h1 */
 }
 
 .app-header p {
   font-size: 1.1rem;
   opacity: 0.8;
+  color: #000000 !important; /* Ensure black text for p */
 }
 
 .upload-section {
@@ -58,7 +61,7 @@
 .upload-instructions {
   margin-top: 0.5rem;
   font-size: 0.9rem;
-  color: #777;
+  color: #000000 !important; /* Ensure black text */
 }
 
 .visualization-grid {
@@ -68,6 +71,7 @@
   padding: 20px;
   justify-content: center;
   align-items: start; /* Ensure proper alignment */
+  flex-grow: 1; /* Allow the grid to grow but not overflow */
 }
 
 .visualization-item {
@@ -80,6 +84,18 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* Ensures consistent height */
+  transition: transform 0.3s ease; /* Smooth transition for hover effect */
+}
+
+/* Keyframe animation for hover effect */
+@keyframes pulseZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.visualization-item:hover {
+  animation: pulseZoom 1s ease-in-out infinite; /* Apply keyframe animation on hover */
 }
 
 /* Ensure responsiveness */
@@ -95,11 +111,6 @@
   }
 }
 
-
-.visualization-item:hover {
-  transform: scale(1.03); /* Slight scale up on hover */
-}
-
 .visualization-image {
   display: block; /* Remove extra space below image */
   width: 100%;
@@ -109,7 +120,7 @@
 .empty-message {
   text-align: center;
   padding: 2rem;
-  color: #888;
+  color: #000000 !important; /* Ensure black text */
 }
 
 .plot-controls {
@@ -138,6 +149,47 @@
   margin: auto;
 }
 
+/* App.css - Additions for Filter Styling */
+
+.plot-controls {
+  margin-bottom: 20px;
+  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 20px;
+}
+
+.plot-controls label {
+  margin-right: 10px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.plot-controls select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  color: #000000;
+  background-color: white;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position-x: 100%;
+  background-position-y: center;
+  padding-right: 30px;
+}
+
+.plot-controls select:focus {
+  outline: none;
+  border-color: #66afe9;
+  box-shadow: 0 0 5px rgba(102, 175, 233, 0.6);
+}
+
 .app-footer {
   background-color: #333; /* Dark footer */
   color: #eee;
@@ -146,4 +198,6 @@
   width: 100%;
   margin-top: auto; /* Push footer to bottom */
   font-size: 0.9rem;
+  position: relative; /* Ensure footer is in the normal flow */
+  z-index: 1; /* Ensure footer is above other elements if needed */
 }

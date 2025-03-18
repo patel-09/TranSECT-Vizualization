@@ -2,8 +2,9 @@ import json
 import pandas as pd
 import plotly.express as px
 
-
-with open("weather-everyday.json", "r") as f:
+# Load the JSON file
+file_path = "./data/weather-everyday.json"  
+with open(file_path, "r") as f:
     data = json.load(f)
 
 

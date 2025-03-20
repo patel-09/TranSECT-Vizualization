@@ -14,7 +14,8 @@ const plotKeywords = {
     time: "Time Series",
     text: "Table",
     "sediment-distribution": "Distribution",
-    rose: "Wind Rose"
+    rose: "Wind Rose",
+    temperature: "Time Series"  // Add this line
 };
 
 function App() {
@@ -126,6 +127,14 @@ function App() {
                         <PlotDisplay plotType="rose" />
                     </div>
                 ) : null}
+
+                {filterKeyword === "All" || plotKeywords["temperature"] === filterKeyword ? (
+                    <div className="visualization-item">
+                        <h2>Temperature Timeline</h2>
+                        <PlotDisplay plotType="temperature" />
+                    </div>
+                ) : null}
+                
             </section>
 
             <footer className="app-footer">

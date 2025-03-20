@@ -11,7 +11,13 @@ function PlotDisplay({ plotType }) {
             try {
                 setLoading(true);
                 const response = await fetch(`http://localhost:5001/plots/${plotType}`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
                 const data = await response.json();
+                if (!data) {
+                    throw new Error('No data received from server');
+                }
                 setPlotData(JSON.parse(data));
             } catch (err) {
                 console.error('Fetch error:', err);

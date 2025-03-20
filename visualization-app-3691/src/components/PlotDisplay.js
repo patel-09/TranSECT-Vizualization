@@ -36,11 +36,20 @@ function PlotDisplay({ plotType }) {
 
     return (
         <Plot
-            data={plotData.data}
-            layout={plotData.layout}
-            useResizeHandler={true}
-            style={{ width: "100%", height: "600px" }}
-        />
+        data={plotData.data}
+        layout={{
+          ...plotData.layout,
+          autosize: true,
+          margin: { t: 40, b: 40, l: 40, r: 20 }, // optional: add some margin
+        }}
+        config={{
+          responsive: true,
+          ...plotData.config,
+        }}
+        useResizeHandler={true}
+        // Make the chart fill the parent container
+        style={{ width: '100%', height: '100%' }}
+      />
     );
 }
 

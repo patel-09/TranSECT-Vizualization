@@ -17,13 +17,8 @@ const plotKeywords = {
     time: "Time Series",
     text: "Table",
     "sediment-distribution": "Distribution",
-<<<<<<< HEAD
-    rose: "Wind Rose",
-    temperature: "Time Series"  // Add this line
-=======
     rose: "Wind Rose", 
     stream: "Stream Graph"
->>>>>>> 122fda34f77bd60bec25c4e1225b65fd9c161476
 };
 
 function App() {
@@ -158,16 +153,6 @@ function App() {
                         <PlotDisplay plotType="rose" />
                     </div>
                 ) : null}
-<<<<<<< HEAD
-
-                {filterKeyword === "All" || plotKeywords["temperature"] === filterKeyword ? (
-                    <div className="visualization-item">
-                        <h2>Temperature Timeline</h2>
-                        <PlotDisplay plotType="temperature" />
-                    </div>
-                ) : null}
-                
-=======
                 {filterKeyword === "All" || plotKeywords["stream"] === filterKeyword ? (
                     <div className="visualization-item">
                         <h2>Stream Graph</h2>
@@ -175,7 +160,6 @@ function App() {
                     </div>
                 ) : null}
 
->>>>>>> 122fda34f77bd60bec25c4e1225b65fd9c161476
             </section>
 
             <footer className="app-footer">

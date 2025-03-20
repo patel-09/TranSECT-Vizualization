@@ -160,6 +160,13 @@ function App() {
           </div>
         ) : null}
 
+        {filterKeyword === "All" || plotKeywords["temperature"] === filterKeyword ? (
+          <div className="visualization-item">
+            <h2>Temperature Line Graph</h2>
+            <PlotDisplay plotType="temperature"/>
+          </div>
+        ) : null}
+
         {filterKeyword === "All" || plotKeywords["stream"] === filterKeyword ? (
           <div className="visualization-item">
             <h2>Stream Graph</h2>

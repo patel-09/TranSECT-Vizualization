@@ -26,7 +26,8 @@ from visualisation_scripts.visualization_functions import (
     create_rose_diagram,
     create_text_table,
     create_time_plot,
-    create_sediment_plot, 
+    create_sediment_plot,
+    create_temperature_plot,
     create_stream_graph
 )
 
@@ -194,6 +195,16 @@ def get_stream_graph():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating text table: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/temperature', methods=['GET'])
+def get_temperature_plot():
+    try:
+        fig = create_temperature_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating temperature plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':

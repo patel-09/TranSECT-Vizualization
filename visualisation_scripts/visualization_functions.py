@@ -136,65 +136,90 @@ def create_beach_width_bar_chart():
         raise
 
 def create_dune_polar_chart():
-    """Creates an interactive circular bar plot for dunes by beach."""
+    """Creates an enhanced circular bar plot with individual legends for each region."""
     try:
-        validate_dataframe(['Beach', 'Dunes'])
+        validate_dataframe(['Dunes', 'Region'])
 
         df['Dunes'] = df['Dunes'].astype(float)
-        df_sorted = df.sort_values('Dunes')
 
-        beaches = df_sorted['Beach']
-        dunes = df_sorted['Dunes']
+        # Calculate average dunes per region
+        region_avg = df.groupby('Region')['Dunes'].mean().reset_index()
+        region_avg = region_avg.sort_values('Dunes', ascending=False)
 
-        N = len(beaches)
-        angles = np.linspace(0, 360, N, endpoint=False)  # Convert to degrees
+        regions = region_avg['Region']
+        avg_dunes = region_avg['Dunes']
 
-        # Normalize dune values to set bar heights
-        max_dunes = dunes.max()
-        min_dunes = dunes.min()
-        bar_heights = (dunes - min_dunes) / (max_dunes - min_dunes) * 2
-        bar_heights = bar_heights.apply(lambda x: 0.1 if x == 0 else x)  # Prevent zero height bars
+        N = len(regions)
+        angles = np.linspace(0, 360, N, endpoint=False)
 
-        # Adjust inner radius (to match Matplotlib)
+        # Normalize bar heights
+        max_dunes = avg_dunes.max()
+        min_dunes = avg_dunes.min()
+        bar_heights = (avg_dunes - min_dunes) / (max_dunes - min_dunes) * 2
+        bar_heights = bar_heights.apply(lambda x: 0.2 if x == 0 else x)
+
         inner_radius = 1.2
 
-        # Create interactive polar bar chart
+        # Define region colors
+        region_colors = {
+            'Cape Breton': '#1f77b4',
+            'Eastern Shore': '#ff7f0e',
+            'Halifax': '#2ca02c',
+            'North Shore': '#d62728',
+            'South Shore': '#9467bd',
+            'Yarmouth & Bay of Fundy': '#8c564b'
+        }
+
         fig = go.Figure()
 
-        fig.add_trace(go.Barpolar(
-            r=bar_heights + inner_radius,  # Adjust bars to start from inner radius
-            theta=angles,   # Angles
-            text=beaches,   # Labels for hover tooltips
-            hoverinfo="text+r",  # Show beach name and bar height on hover
-            width=[4] * N,  # Adjust width for better spacing
-            marker=dict(
-                color=dunes,  # Color by dune value
-                colorscale="plasma",  # Similar to Matplotlib's colormap
-                showscale=True,  
-                line=dict(color="black", width=1)
-            )
-        ))
+        # Add each region as a separate trace for correct legend entries
+        for i, (region, angle, height, dune) in enumerate(zip(regions, angles, bar_heights, avg_dunes)):
+            fig.add_trace(go.Barpolar(
+                r=[height + inner_radius],
+                theta=[angle],
+                text=[f"{region}: {dune:.2f}"],
+                hoverinfo="text",
+                width=[30],
+                marker=dict(
+                    color=region_colors.get(region, 'gray'),
+                    line=dict(color="black", width=1)
+                ),
+                name=region  # Legend entry per region
+            ))
 
-        # Add text labels for each beach
-        for i, beach in enumerate(beaches):
+            # Add label above each bar
+            angle_rad = np.deg2rad(angle)
             fig.add_annotation(
-                text=beach,
-                x=angles[i],
-                y=bar_heights.iloc[i] + inner_radius + 0.3,  # Adjust position above bars
+                x=(height + inner_radius + 0.2) * np.cos(angle_rad),
+                y=(height + inner_radius + 0.2) * np.sin(angle_rad),
+                text=f"{region}<br>{dune:.2f}",
                 showarrow=False,
-                font=dict(size=8, color="black"),
-                textangle=angles[i] - 90 if angles[i] > 180 else angles[i] + 90,
-                xanchor="center"
+                font=dict(size=10, color="black"),
+                xref="x", yref="y"
             )
 
-        # Update layout to match static version
+        # Layout with proper legend
         fig.update_layout(
-            title="Dunes by Beach (Circular Plot)",
+            title="Average Dunes by Region (Circular Plot)",
             polar=dict(
-                radialaxis=dict(showticklabels=False, showgrid=False),
+                radialaxis=dict(showticklabels=False, showgrid=False, range=[0, inner_radius + 2.5]),
                 angularaxis=dict(showgrid=False, showticklabels=False),
             ),
-            showlegend=True
+            showlegend=True,
+            legend_title="Regions",
+            margin=dict(l=50, r=50, t=80, b=120)
+        )
+
+        # Bottom-left annotation
+        fig.add_annotation(
+            text=f"Regions: {N}<br>Overall Avg Dunes: {df['Dunes'].mean():.2f}",
+            xref="paper", yref="paper",
+            x=0, y=-0.25,
+            showarrow=False,
+            font=dict(size=12),
+            bgcolor="white",
+            bordercolor="black",
+            borderwidth=1
         )
 
         return fig
@@ -247,66 +272,145 @@ def create_dendrogram_chart():
     try:
         validate_dataframe(['Region', 'Beach width'])
 
-        # Extract relevant feature and drop missing values
+        # Group by Region and compute average beach width
         env_features = ['Beach width']
         region_means = df.groupby('Region')[env_features].mean().dropna()
 
-        # Ensure at least two regions for clustering
+        # Ensure there are enough regions for clustering
         if len(region_means) < 2:
             raise ValueError("Not enough regions to perform clustering. At least two are required.")
 
-        # Convert DataFrame to NumPy array (fixes dimension mismatch)
+        # Perform hierarchical clustering
         X = region_means.to_numpy()
+        labels = region_means.index.tolist()
+        Z = linkage(X, method='ward')
 
-        # Compute hierarchical clustering
-        Z = linkage(X, method='ward', metric='euclidean')
+        # Create dendrogram using Plotly's built-in figure factory
+        fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
 
-        # Extract labels
-        labels = list(region_means.index)
-
-        # Generate dendrogram structure
-        dendro = dendrogram(Z, labels=labels, no_plot=True)
-
-        # Extract x (labels) and y (distances) from dendrogram
-        x_labels = dendro['ivl']  # Sorted labels
-        y_values = Z[:, 2]  # Distances
-
-        # Build Plotly figure
-        fig = go.Figure()
-
-        # Add traces for dendrogram lines
-        for x_coord, y_coord in zip(dendro['dcoord'], dendro['icoord']):
-            fig.add_trace(go.Scatter(
-                x=y_coord, 
-                y=x_coord,  
-                mode='lines',
-                line=dict(color='blue', width=2),
-                hoverinfo="y+text",
-                text=[f"Distance: {round(val, 2)}" for val in x_coord]
-            ))
-
-        # Fix spacing and prevent x-axis labels from being cut off
+        # Update layout for aesthetics
         fig.update_layout(
             title="Region Clustering (Dendrogram)",
+            title_font=dict(size=24),
             xaxis_title="Regions",
-            yaxis_title="Distance (Ward's method)",
-            xaxis=dict(
-                tickangle=0,  
-                tickmode="array",
-                tickvals=list(range(len(x_labels))),
-                ticktext=x_labels,
-                tickfont=dict(size=12), 
-            ),
-            yaxis=dict(autorange=True),  
-            margin=dict(l=50, r=50, t=100, b=200), 
-            height=700,
-            showlegend=False
+            yaxis_title="Distance (Ward's Method)",
+            height=600,
+            margin=dict(l=50, r=50, t=80, b=150),
         )
+
+        # Improve tick font and angle
+        fig.update_xaxes(tickangle=45, tickfont=dict(size=12))
+        fig.update_yaxes(tickfont=dict(size=12))
 
         return fig
 
     except Exception as e:
         print(f"Error in create_dendrogram_chart: {str(e)}")
+        raise
+
+def create_cliff_height_dendrogram():
+    """Creates an interactive dendrogram of regions based on the average Cliff height."""
+    try:
+        validate_dataframe(['Region', 'Cliff height'])
+
+        env_features = ['Cliff height']
+        region_means = df.groupby('Region')[env_features].mean().dropna()
+
+        if len(region_means) < 2:
+            raise ValueError("Not enough regions to perform clustering. At least two are required.")
+
+        X = region_means.to_numpy()
+        labels = region_means.index.tolist()
+        Z = linkage(X, method='ward')
+
+        fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
+
+        fig.update_layout(
+            title="Region Clustering Based on Average Cliff Height",
+            title_font=dict(size=24),
+            xaxis_title="Regions",
+            yaxis_title="Distance (Ward's Method)",
+            height=600,
+            margin=dict(l=50, r=50, t=80, b=150),
+        )
+
+        fig.update_xaxes(tickangle=45, tickfont=dict(size=12))
+        fig.update_yaxes(tickfont=dict(size=12))
+
+        return fig
+
+    except Exception as e:
+        print(f"Error in create_cliff_height_dendrogram: {str(e)}")
+        raise
+
+def create_dunes_dendrogram():
+    """Creates an interactive dendrogram of regions based on the average Dunes."""
+    try:
+        validate_dataframe(['Region', 'Dunes'])
+
+        env_features = ['Dunes']
+        region_means = df.groupby('Region')[env_features].mean().dropna()
+
+        if len(region_means) < 2:
+            raise ValueError("Not enough regions to perform clustering. At least two are required.")
+
+        X = region_means.to_numpy()
+        labels = region_means.index.tolist()
+        Z = linkage(X, method='ward')
+
+        fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
+
+        fig.update_layout(
+            title="Region Clustering Based on Average Dunes",
+            title_font=dict(size=24),
+            xaxis_title="Regions",
+            yaxis_title="Distance (Ward's Method)",
+            height=600,
+            margin=dict(l=50, r=50, t=80, b=150),
+        )
+
+        fig.update_xaxes(tickangle=45, tickfont=dict(size=12))
+        fig.update_yaxes(tickfont=dict(size=12))
+
+        return fig
+
+    except Exception as e:
+        print(f"Error in create_dunes_dendrogram: {str(e)}")
+        raise
+
+def create_vegetation_cover_dendrogram():
+    """Creates an interactive dendrogram of regions based on the average Vegetation cover."""
+    try:
+        validate_dataframe(['Region', 'Vegetation cover'])
+
+        env_features = ['Vegetation cover']
+        region_means = df.groupby('Region')[env_features].mean().dropna()
+
+        if len(region_means) < 2:
+            raise ValueError("Not enough regions to perform clustering. At least two are required.")
+
+        X = region_means.to_numpy()
+        labels = region_means.index.tolist()
+        Z = linkage(X, method='ward')
+
+        fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
+
+        fig.update_layout(
+            title="Region Clustering Based on Average Vegetation Cover",
+            title_font=dict(size=24),
+            xaxis_title="Regions",
+            yaxis_title="Distance (Ward's Method)",
+            height=600,
+            margin=dict(l=50, r=50, t=80, b=150),
+        )
+
+        fig.update_xaxes(tickangle=45, tickfont=dict(size=12))
+        fig.update_yaxes(tickfont=dict(size=12))
+
+        return fig
+
+    except Exception as e:
+        print(f"Error in create_vegetation_cover_dendrogram: {str(e)}")
         raise
     
 def create_density_map():

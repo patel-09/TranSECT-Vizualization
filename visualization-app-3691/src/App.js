@@ -15,7 +15,8 @@ const plotKeywords = {
   text: "Table",
   "sediment-distribution": "Distribution",
   rose: "Wind Rose",
-  stream: "Stream Graph"
+  stream: "Stream Graph",
+  temperature: "Temperature Graph"
 };
 
 function App() {
@@ -123,6 +124,29 @@ function App() {
             <PlotDisplay plotType="dendrogram" />
           </div>
         ) : null}
+
+        {filterKeyword === "All" || plotKeywords["dunes_dendrogram"] === filterKeyword ? (
+         <div className="visualization-item">
+             <h2>Region Clustering (Dunes)</h2>
+            <PlotDisplay plotType="dunes_dendrogram" />
+            </div>
+          ) : null}
+
+         {filterKeyword === "All" || plotKeywords["cliff_height_dendrogram"] === filterKeyword ? (
+         <div className="visualization-item">
+          <h2>Region Clustering (Cliff Height)</h2>
+             <PlotDisplay plotType="cliff_height_dendrogram" />
+            </div>
+          ) : null}
+
+        {filterKeyword === "All" || plotKeywords["vegetation_cover_dendrogram"] === filterKeyword ? (
+        <div className="visualization-item">
+          <h2>Region Clustering (Vegetation Cover)</h2>
+          <PlotDisplay plotType="vegetation_cover_dendrogram" />
+           </div>
+         ) : null}
+
+
 
         {filterKeyword === "All" || plotKeywords["density"] === filterKeyword ? (
           <div className="visualization-item">

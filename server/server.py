@@ -19,6 +19,9 @@ from visualisation_scripts.visualization_functions import (
     create_dune_polar_chart,
     create_sediment_bar_chart,
     create_dendrogram_chart,
+    create_cliff_height_dendrogram,
+    create_dunes_dendrogram,
+    create_vegetation_cover_dendrogram,
     create_density_map,
     create_rose_diagram,
     create_text_table,
@@ -98,6 +101,36 @@ def get_dendrogram_chart():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating dendrogram chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/cliff_height_dendrogram', methods=['GET'])
+def get_cliff_height_dendrogram():
+    try:
+        fig = create_cliff_height_dendrogram()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating cliff height dendrogram: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/dunes_dendrogram', methods=['GET'])
+def get_dunes_dendrogram():
+    try:
+        fig = create_dunes_dendrogram()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating dunes dendrogram: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/vegetation_cover_dendrogram', methods=['GET'])
+def get_vegetation_cover_dendrogram():
+    try:
+        fig = create_vegetation_cover_dendrogram()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating vegetation cover dendrogram: {str(e)}")
         return jsonify({"error": str(e)}), 500
     
 @app.route('/plots/density', methods=['GET'])

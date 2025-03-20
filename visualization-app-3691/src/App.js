@@ -10,6 +10,9 @@ const plotKeywords = {
     dunes: "Circular",
     sediment: "Bar",
     dendrogram: "Clustering",
+    dunes_dendrogram: "Clustering",
+    cliff_height_dendrogram: "Clustering",
+    vegetation_cover_dendrogram: "Clustering",
     density: "Density",
     time: "Time Series",
     text: "Table",
@@ -93,6 +96,29 @@ function App() {
                         <PlotDisplay plotType="dendrogram" />
                     </div>
                 ) : null}
+
+                {filterKeyword === "All" || plotKeywords["dunes_dendrogram"] === filterKeyword ? (
+                    <div className="visualization-item">
+                        <h2>Region Clustering (Dunes)</h2>
+                        <PlotDisplay plotType="dunes_dendrogram" />
+                    </div>
+                ) : null}
+
+                {filterKeyword === "All" || plotKeywords["cliff_height_dendrogram"] === filterKeyword ? (
+                    <div className="visualization-item">
+                        <h2>Region Clustering (Cliff Height)</h2>
+                        <PlotDisplay plotType="cliff_height_dendrogram" />
+                    </div>
+                ) : null}
+
+                {filterKeyword === "All" || plotKeywords["vegetation_cover_dendrogram"] === filterKeyword ? (
+                    <div className="visualization-item">
+                        <h2>Region Clustering (Vegetation Cover)</h2>
+                        <PlotDisplay plotType="vegetation_cover_dendrogram" />
+                    </div>
+                ) : null}
+
+
                 {filterKeyword === "All" || plotKeywords["density"] === filterKeyword ? (
                     <div className="visualization-item">
                         <h2>Density Map</h2>

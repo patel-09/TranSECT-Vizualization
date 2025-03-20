@@ -46,6 +46,22 @@ function App() {
                     <h2>Region Clustering (Dendrogram)</h2>
                     <PlotDisplay plotType="dendrogram" />
                 </div>
+
+                <div className="visualization-item">
+                    <h2>Cliff Height (Dendrogram)</h2>
+                    <PlotDisplay plotType="cliff_height_dendrogram" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2> Dunes (Dendrogram)</h2>
+                    <PlotDisplay plotType="dunes_dendrogram" />
+                </div>
+
+                <div className="visualization-item">
+                    <h2>Vegetation Cover (Dendrogram)</h2>
+                    <PlotDisplay plotType="vegetation_cover_dendrogram" />
+                </div>
+
                 <div className="visualization-item">
                     <h2>Density Map</h2>
                     <PlotDisplay plotType="density" />

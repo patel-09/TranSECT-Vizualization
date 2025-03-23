@@ -712,3 +712,66 @@ def create_stream_graph():
     )
 
     return fig
+
+def create_beach_profile_heatmap():
+    """Creates a simplified heatmap visualization of beach profiles"""
+    try:
+        # Load beach profile data from JSON file
+        json_path = os.path.join(os.path.dirname(__file__), "..", "data", "beach-profile.json")
+        
+        with open(json_path, "r") as f:
+            beach_data = json.load(f)
+        
+        # Extract only the essential data for visualization
+        profiles = []
+        beaches = []
+        
+        for beach in beach_data["results"]:
+            if not beach.get("BEACH"):
+                continue
+                
+            # Extract only point data
+            point_values = []
+            for key, value in beach.items():
+                if key.startswith("Point_") and isinstance(value, (int, float)) or (isinstance(value, str) and value.replace('.', '', 1).isdigit()):
+                    try:
+                        point_values.append(float(value))
+                    except (ValueError, TypeError):
+                        continue
+            
+            if point_values:  # Only add if we have point data
+                beaches.append(beach.get("BEACH", "Unknown Beach"))
+                profiles.append(point_values[:10])  # Limit to first 10 points for simplicity
+        
+        # Ensure all profile arrays have the same length by padding with NaN or zeros
+        max_length = max(len(profile) for profile in profiles)
+        padded_profiles = []
+        
+        for profile in profiles:
+            # Pad shorter arrays with NaN values
+            padded = profile + [float('nan')] * (max_length - len(profile))
+            padded_profiles.append(padded)
+        
+        # Create a simple heatmap with the padded data
+        fig = px.imshow(
+            padded_profiles,  # Use padded profiles instead of profiles
+            y=beaches,
+            color_continuous_scale="Viridis",
+            labels={"color": "Elevation"},
+            title="Beach Profile Elevation"
+        )
+        
+        # Use proper colorbar configuration without titleside
+        fig.update_layout(
+            xaxis_title="Profile Points",
+            yaxis_title="Beach",
+            height=600,
+            coloraxis_colorbar=dict(
+                title="Elevation"  # Simple title without positioning
+            )
+        )
+        
+        return fig
+    except Exception as e:
+        print(f"Error creating beach profile heatmap: {str(e)}")
+        raise

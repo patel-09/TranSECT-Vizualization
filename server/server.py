@@ -28,7 +28,8 @@ from visualisation_scripts.visualization_functions import (
     create_time_plot,
     create_sediment_plot,
     create_temperature_plot,
-    create_stream_graph
+    create_stream_graph,
+    create_beach_profile_heatmap
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -205,6 +206,16 @@ def get_temperature_plot():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating temperature plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/heatmap', methods=['GET'])
+def get_beach_profile_heatmap():
+    try:
+        fig = create_beach_profile_heatmap()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating beach profile heatmap: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 if __name__ == '__main__':

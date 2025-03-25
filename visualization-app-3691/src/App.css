@@ -113,14 +113,14 @@
 
 /* Keyframe animation for hover effect */
 @keyframes pulseZoom {
-  0% { transform: scale(1); }
+  
   50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+
 }
 
 
 .visualization-item:hover {
-  animation: pulseZoom 1s ease-in-out infinite;
+  transform: scale(1.05);
 }
 
 .plot-container {

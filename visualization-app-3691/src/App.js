@@ -16,7 +16,8 @@ const plotKeywords = {
   "sediment-distribution": "Distribution",
   rose: "Wind Rose",
   stream: "Stream Graph",
-  temperature: "Temperature Graph"
+  temperature: "Temperature Graph",
+  heatmap: "Heatmap"
 };
 
 function App() {
@@ -196,6 +197,13 @@ function App() {
             <h2>Stream Graph</h2>
             <PlotDisplay plotType="stream" />
           </div>
+        ) : null}
+
+        {filterKeyword === "All" || plotKeywords["heatmap"] === filterKeyword ? (
+            <div className="visualization-item">
+                <h2>Beach Profile Heatmap</h2>
+                <PlotDisplay plotType="heatmap" />
+            </div>
         ) : null}
       </section>
 

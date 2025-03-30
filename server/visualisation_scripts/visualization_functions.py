@@ -10,7 +10,7 @@ from scipy.interpolate import make_interp_spline
 
 
 # Define file path dynamically
-csv_path = os.path.join(os.path.dirname(__file__), "General List (CSES-NS-Summary-Evaluations).csv")
+csv_path = os.path.join(os.path.dirname(__file__),  "..", "data", "General List (CSES-NS-Summary-Evaluations).csv")   
 
 # Load dataset
 try:
@@ -458,7 +458,7 @@ def create_density_map():
 def create_time_plot():
     """Creates an interactive temperature and dew point plot"""
     try:
-        file_path = os.path.join(os.path.dirname(__file__), "..", "visualisation_scripts", "Date_Timeplot.csv")
+        file_path = os.path.join(os.path.dirname(__file__), "..", "data", "Date_Timeplot.csv")
         df = pd.read_csv(file_path)
         df["Time"] = pd.to_datetime(df["Time"], format="%I:%M %p")
 

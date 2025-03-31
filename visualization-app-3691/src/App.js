@@ -82,7 +82,7 @@ function App() {
             id="column-count-slider"
             type="range"
             min="1"
-            max="5"
+            max="3"
             value={columns}
             onChange={handleSliderChange}
           />

@@ -291,7 +291,7 @@ def create_dendrogram_chart():
         # Update layout for aesthetics
         fig.update_layout(
             title="Region Clustering (Dendrogram)",
-            title_font=dict(size=24),
+            title_font=dict(size=16),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -327,7 +327,7 @@ def create_cliff_height_dendrogram():
 
         fig.update_layout(
             title="Region Clustering Based on Average Cliff Height",
-            title_font=dict(size=24),
+            title_font=dict(size=13),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -362,7 +362,7 @@ def create_dunes_dendrogram():
 
         fig.update_layout(
             title="Region Clustering Based on Average Dunes",
-            title_font=dict(size=24),
+            title_font=dict(size=16),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -397,7 +397,7 @@ def create_vegetation_cover_dendrogram():
 
         fig.update_layout(
             title="Region Clustering Based on Average Vegetation Cover",
-            title_font=dict(size=24),
+            title_font=dict(size=12),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -443,7 +443,7 @@ def create_density_map():
         ))
 
     fig.update_layout(
-        title="Interactive Beach Map of Nova Scotia",
+        title="Interactive Beach Map of Nova Scotia",   
         mapbox=dict(
             style="open-street-map",
             center=dict(lat=45, lon=-63),

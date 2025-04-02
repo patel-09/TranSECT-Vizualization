@@ -142,10 +142,6 @@ function App() {
                 <h2>Beaches by Sediment Type</h2>
                 <PlotDisplay plotType="sediment" />
               </div>
-              <div className="visualization-item">
-                <h2>Sediment Distribution</h2>
-                <PlotDisplay plotType="sediment-distribution" />
-              </div>
             </div>
           </div>
         )}

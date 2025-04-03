@@ -10,7 +10,8 @@ function PlotDisplay({ plotType }) {
         const fetchPlot = async () => {
             try {
                 setLoading(true);
-                const response = await fetch(`http://localhost:5001/plots/${plotType}`);
+                const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5001";
+                const response = await fetch(`${API_URL}/plots/${plotType}`);
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
@@ -45,8 +46,8 @@ function PlotDisplay({ plotType }) {
             config={{
                 responsive: true,
                 ...plotData.config,
-                displayModeBar: true, // Enforce modebar visibility
-                staticPlot: false, // Enforce interactivity
+                displayModeBar: true,
+                staticPlot: false,
             }}
             useResizeHandler={true}
             style={{ width: '100%', height: '100%' }}

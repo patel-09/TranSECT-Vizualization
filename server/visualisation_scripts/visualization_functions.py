@@ -35,8 +35,7 @@ def create_scatter_plot():
     fig = px.scatter(df, 
                     x='Cliff height',
                     y='Vegetation cover',
-                    color='Region',
-                    title='Beach Characteristics')
+                    color='Region')
     return fig
 
 def create_box_plot():
@@ -45,8 +44,7 @@ def create_box_plot():
 
     fig = px.box(df,
                  x='Region',
-                 y='Cliff height',
-                 title='Cliff Height Distribution by Region')
+                 y='Cliff height')
     return fig
 
 def create_bar_chart():
@@ -59,7 +57,6 @@ def create_bar_chart():
         fig = px.bar(grouped_data,
                     x='Region',
                     y='mean',
-                    title='Average Beach Width by Region',
                     labels={'mean': 'Average Beach Width'})
         return fig
         
@@ -86,7 +83,6 @@ def create_litter_histogram():
         fig = px.histogram(df_filtered, 
                            x="Litter", 
                            nbins=bins, 
-                           title="Litter Distribution Level Across Beaches",
                            labels={"Litter": "Litter Level"},
                            opacity=0.7,
                            color_discrete_sequence=["#007bff"])  # Custom color
@@ -116,7 +112,6 @@ def create_beach_width_bar_chart():
         fig = px.bar(grouped_data,
                     x="Region",
                     y="Beach width",
-                    title="Average Beach Width by Region",
                     labels={"Beach width": "Average Beach Width"},
                     color="Region",
                     color_discrete_sequence=px.colors.qualitative.Set1)  # Custom colors
@@ -200,7 +195,6 @@ def create_dune_polar_chart():
 
         # Layout with proper legend
         fig.update_layout(
-            title="Average Dunes by Region (Circular Plot)",
             polar=dict(
                 radialaxis=dict(showticklabels=False, showgrid=False, range=[0, inner_radius + 2.5]),
                 angularaxis=dict(showgrid=False, showticklabels=False),
@@ -253,7 +247,6 @@ def create_sediment_bar_chart():
 
         # Improve layout for clarity
         fig.update_layout(
-            title="Beaches by Sediment Type and Region",
             xaxis_title="Type of Sediment",
             yaxis_title="Number of Distinct Beaches",
             barmode="group",  # ✅ Grouped bars instead of stacked
@@ -290,8 +283,6 @@ def create_dendrogram_chart():
 
         # Update layout for aesthetics
         fig.update_layout(
-            title="Region Clustering (Dendrogram)",
-            title_font=dict(size=16),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -326,8 +317,6 @@ def create_cliff_height_dendrogram():
         fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
 
         fig.update_layout(
-            title="Region Clustering Based on Average Cliff Height",
-            title_font=dict(size=13),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -361,8 +350,6 @@ def create_dunes_dendrogram():
         fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
 
         fig.update_layout(
-            title="Region Clustering Based on Average Dunes",
-            title_font=dict(size=16),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -396,8 +383,6 @@ def create_vegetation_cover_dendrogram():
         fig = ff.create_dendrogram(X, orientation='top', labels=labels, linkagefun=lambda x: Z)
 
         fig.update_layout(
-            title="Region Clustering Based on Average Vegetation Cover",
-            title_font=dict(size=12),
             xaxis_title="Regions",
             yaxis_title="Distance (Ward's Method)",
             height=600,
@@ -443,7 +428,6 @@ def create_density_map():
         ))
 
     fig.update_layout(
-        title="Interactive Beach Map of Nova Scotia",   
         mapbox=dict(
             style="open-street-map",
             center=dict(lat=45, lon=-63),
@@ -470,7 +454,6 @@ def create_time_plot():
         fig.add_trace(go.Scatter(x=df["Time"], y=df["Dew Point (C)"], name="Dew Point (°C)", mode='lines+markers'))
 
         fig.update_layout(
-            title="Temperature & Dew Point Trend Throughout the Day",
             xaxis_title="Time of Day",
             yaxis_title="Temperature (°C) / Dew Point (°C)",
             hovermode='x unified',
@@ -506,7 +489,6 @@ def create_text_table():
 
     # Update layout
     fig.update_layout(
-        title='Beach Characteristics Interactive Visualization',
         xaxis_title='Cliff Height',
         yaxis_title='Vegetation Cover',
         hovermode='closest'
@@ -536,7 +518,6 @@ def create_sediment_plot():
         ))
     
     fig.update_layout(
-        title="Beaches by Sediment Type and Region",
         xaxis_title="Type of Sediment",
         yaxis_title="Number of Distinct Beaches",
         barmode='group',
@@ -578,7 +559,6 @@ def create_rose_diagram():
         ))
 
         fig.update_layout(
-            title="Interactive Wind Rose Diagram",
             polar=dict(
                 angularaxis=dict(
                     direction="clockwise",
@@ -608,7 +588,6 @@ def create_temperature_plot():
             df,
             x="obsTimeLocal",
             y="metric.tempAvg",
-            title="Temperature Over Time",
             labels={"obsTimeLocal": "Time", "metric.tempAvg": "Temperature (°C)"},
             markers=True
         )
@@ -690,7 +669,6 @@ def create_stream_graph():
             ))
 
         fig.update_layout(
-            title='Snow and Precipitation',
             xaxis_title='Date',
             yaxis_title='Measurements'
         )
@@ -745,8 +723,7 @@ def create_beach_profile_heatmap():
             padded_profiles,  # Use padded profiles instead of profiles
             y=beaches,
             color_continuous_scale="Viridis",
-            labels={"color": "Elevation"},
-            title="Beach Profile Elevation"
+            labels={"color": "Elevation"}
         )
         
         # Use proper colorbar configuration without titleside

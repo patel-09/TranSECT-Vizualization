@@ -400,41 +400,48 @@ def create_vegetation_cover_dendrogram():
     
 def create_density_map():
     """Creates an interactive density map of beaches"""
-    # Read data
     validate_dataframe(["Latitude", "Longitude", "Beach width", "CSES Label", "Beach", "Park"])
-    # Convert Beach width to numeric
     df["Beach width"] = pd.to_numeric(df["Beach width"], errors="coerce")
-    
-    # Create interactive map using Scattermapbox instead of scatter_mapbox
+    df["CSES Factor"] = pd.factorize(df["CSES Label"])[0]
+
     fig = go.Figure()
 
-    for park_type in df['Park'].unique():
-        park_data = df[df['Park'] == park_type]
-        
-        fig.add_trace(go.Scattermapbox(
-            lat=park_data["Latitude"],
-            lon=park_data["Longitude"],
-            mode='markers',
-            marker=dict(
-                size=park_data["Beach width"]*2,
-                color=pd.factorize(park_data["CSES Label"])[0],
-                colorscale='Viridis',
-                showscale=True,
-                colorbar=dict(title="CSES Classification")
-            ),
-            text=park_data["Beach"],
-            hoverinfo='text',
-            name=park_type
-        ))
+    # Add all data in ONE trace → So colorbar will appear clean
+    fig.add_trace(go.Scattermapbox(
+        lat=df["Latitude"],
+        lon=df["Longitude"],
+        mode='markers',
+        marker=dict(
+            size=df["Beach width"] * 2,
+            color=df["CSES Factor"],
+            colorscale='Viridis',
+            showscale=True,
+            colorbar=dict(
+                title="CSES Classification",
+                x=1.05,
+                y=0.5,
+                xanchor="left",
+                yanchor="middle"
+            )
+        ),
+        text=df["Beach"],
+        hoverinfo='text',
+        name="Beaches"
+    ))
 
     fig.update_layout(
+        title="Interactive Beach Map of Nova Scotia",
         mapbox=dict(
             style="open-street-map",
             center=dict(lat=45, lon=-63),
             zoom=7
         ),
         showlegend=True,
-        margin={"r":0,"t":30,"l":0,"b":0}
+        legend=dict(
+            x=0.01,
+            y=0.99
+        ),
+        margin={"r": 0, "t": 30, "l": 0, "b": 0}
     )
 
     return fig

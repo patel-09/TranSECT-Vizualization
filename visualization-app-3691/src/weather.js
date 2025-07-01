@@ -1,16 +1,35 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import './CSS/weather.css';
 import escomLogo from './Logo/escom-logo.png';
 
-const WeatherHeader = ({
-  stationName = '[Station Name]',
-  coordinates = '[Coordinates]',
-  pwsReference = '[PWS Reference]',
-  cocoRahsUser = '[CoCoRaHS User]',
-  realTimeData,
-  graphsAuto = [],
-  graphsManual = [],
-}) => {
+const WeatherHeader = () => {
+  // Default placeholders — will be replaced when API data arrives
+  const [stationName, setStationName] = useState('[Station Name]');
+  const [coordinates, setCoordinates] = useState('[Coordinates]');
+  const [pwsReference, setPwsReference] = useState('[PWS Reference]');
+  const [cocoRahsUser, setCocoRahsUser] = useState('[CoCoRaHS User]');
+  const [realTimeData, setRealTimeData] = useState(null);
+  const [graphsAuto, setGraphsAuto] = useState([]);
+  const [graphsManual, setGraphsManual] = useState([]);
+
+  useEffect(() => {
+    // Example placeholder API call (update URL when backend is ready)
+    /*
+    fetch('/api/weather')
+      .then(res => res.json())
+      .then(data => {
+        setStationName(data.stationName);
+        setCoordinates(data.coordinates);
+        setPwsReference(data.pwsReference);
+        setCocoRahsUser(data.cocoRahsUser);
+        setRealTimeData(data.realTime);
+        setGraphsAuto(data.graphsAuto);
+        setGraphsManual(data.graphsManual);
+      })
+      .catch(err => console.error(err));
+    */
+  }, []);
+
   return (
     <div className="weather-header-container">
       {/* HEADER */}
@@ -44,7 +63,6 @@ const WeatherHeader = ({
           <div className="weather-box">
             <h3>MAP</h3>
             <div className="placeholder-box">
-              {/* Could later embed map iframe or component */}
               [Map placeholder]
             </div>
           </div>

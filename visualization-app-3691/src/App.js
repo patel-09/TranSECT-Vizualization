@@ -1,14 +1,15 @@
-import React from 'react';
 import WeatherHeader from './weather';
-import './CSS/App.css'
+import BeachPage from './beaches';
+import './CSS/App.css';
 
 function App() {
   return (
     <div>
-      <WeatherHeader />
-      {/* other content */}
+      <BeachPage/>
     </div>
+    
   );
 }
+
 
 export default App;

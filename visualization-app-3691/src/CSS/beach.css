@@ -1,0 +1,89 @@
+.beach-page-container {
+  background-color: white;
+  padding: 20px 0;
+}
+
+.beach-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-right: 20px;
+}
+
+.header-title {
+  background-color: #125c77;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  flex: 1;
+  text-align: center;
+}
+
+.beach-details {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.beach-details h2 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.beach-details p {
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.map-placeholder {
+  background-color: #f0f0f0;
+  height: 250px;
+  margin: 20px;
+  border: 1px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+  font-style: italic;
+}
+
+.section-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.section-box {
+  flex: 1;
+  min-width: 300px;
+  margin: 10px;
+}
+
+.section-box h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.section-box p {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.placeholder-box {
+  background-color: #f0f0f0;
+  height: 200px;
+  border: 1px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+  font-style: italic;
+}

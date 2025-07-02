@@ -56,14 +56,14 @@ const BeachPage = () => {
       {/* SECTIONS */}
       <div className="section-row">
         <div className="section-box">
-          <h3>BEACH PROFILE</h3>
+          <h3 style={{ color: 'darkblue' }}>BEACH PROFILE</h3>
           <p>Last survey: {lastSurveyDate}</p>
           <div className="placeholder-box">
             {beachProfile ? beachProfile : '[Beach profile graph placeholder]'}
           </div>
         </div>
         <div className="section-box">
-          <h3>GRANULOMETRY</h3>
+          <h3 style={{ color: '#b30000' }}>GRANULOMETRY</h3>
           <p>Last survey: {lastSurveyDate}</p>
           <div className="placeholder-box">
             {granulometry ? granulometry : '[Granulometry table placeholder]'}

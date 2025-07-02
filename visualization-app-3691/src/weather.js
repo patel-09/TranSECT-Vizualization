@@ -35,7 +35,7 @@ const WeatherHeader = () => {
       {/* HEADER */}
       <div className="weather-header">
         <img src={escomLogo} alt="ESCOM Logo" className="logo" />
-        <div className="header-title">
+        <div className="header-title" >
           ESCOM WEATHER DATA VISUALIZATION TOOL
         </div>
       </div>

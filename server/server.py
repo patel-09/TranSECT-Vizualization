@@ -29,7 +29,9 @@ from visualisation_scripts.visualization_functions import (
     create_sediment_plot,
     create_temperature_plot,
     create_stream_graph,
-    create_beach_profile_heatmap
+    create_beach_profile_heatmap,
+    create_cocorahs_precip_bar_chart,
+    create_cocorahs_observation_count_chart
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -135,10 +137,9 @@ def get_vegetation_cover_dendrogram():
     except Exception as e:
         print(f"Error creating vegetation cover dendrogram: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/density', methods=['GET'])
 def get_density_map():
-    """Returns the interactive density map"""
     try:
         fig = create_density_map()
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
@@ -146,7 +147,7 @@ def get_density_map():
     except Exception as e:
         print(f"Error creating density map: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/rose', methods=['GET'])
 def get_rose_diagram():
     try:
@@ -156,7 +157,7 @@ def get_rose_diagram():
     except Exception as e:
         print(f"Error creating rose diagram: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/text', methods=['GET'])
 def get_text_table():
     try:
@@ -176,7 +177,7 @@ def get_sediment_distribution():
     except Exception as e:
         print(f"Error creating sediment distribution: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/time', methods=['GET'])
 def get_time_plot():
     try:
@@ -186,7 +187,6 @@ def get_time_plot():
     except Exception as e:
         print(f"Error creating time plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
 
 @app.route('/plots/stream', methods=['GET'])
 def get_stream_graph():
@@ -195,7 +195,7 @@ def get_stream_graph():
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
         return jsonify(graphJSON)
     except Exception as e:
-        print(f"Error creating text table: {str(e)}")
+        print(f"Error creating stream graph: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/plots/temperature', methods=['GET'])
@@ -207,7 +207,7 @@ def get_temperature_plot():
     except Exception as e:
         print(f"Error creating temperature plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/heatmap', methods=['GET'])
 def get_beach_profile_heatmap():
     try:
@@ -218,13 +218,44 @@ def get_beach_profile_heatmap():
         print(f"Error creating beach profile heatmap: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
+@app.route("/api/cocorahs")
+def get_cocorahs_data():
+    try:
+        with open("data/CoCoRaHS_FullReport.json") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return jsonify(data)
+        elif isinstance(data, dict) and "results" in data:
+            return jsonify(data["results"])
+        return jsonify({"error": "Unexpected data format in CoCoRaHS JSON."}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route('/plots/cocorahs_precip', methods=['GET'])
+def get_cocorahs_precip_bar_chart():
+    try:
+        fig = create_cocorahs_precip_bar_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS precipitation chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/cocorahs_observation_count', methods=['GET'])
+def get_cocorahs_observation_count_chart():
+    try:
+        fig = create_cocorahs_observation_count_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS observation count chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/')
 def index():
     return 'Transect Visualizer Backend is running!'
 
 if __name__ == '__main__':
-    import os
     port = int(os.environ.get('PORT', 5001))  # Fallback to 5001 locally
     app.run(host='0.0.0.0', port=port)
-
-

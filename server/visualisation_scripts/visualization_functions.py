@@ -7,6 +7,9 @@ import plotly.figure_factory as ff
 from scipy.cluster.hierarchy import dendrogram, linkage
 import json
 from scipy.interpolate import make_interp_spline
+import requests
+import streamlit as st
+
 
 
 # Define file path dynamically
@@ -746,4 +749,95 @@ def create_beach_profile_heatmap():
         return fig
     except Exception as e:
         print(f"Error creating beach profile heatmap: {str(e)}")
+        raise
+
+# Define file path dynamically
+csv_path = os.path.join(os.path.dirname(__file__),  "..", "data", "General List (CSES-NS-Summary-Evaluations).csv")   
+
+# Load dataset
+try:
+    df = pd.read_csv(csv_path)
+except Exception as e:
+    print(f"Error loading CSV file: {str(e)}")
+    df = None  # Prevent further processing if loading fails
+
+def validate_dataframe(required_columns):
+    if df is None:
+        raise ValueError("Dataframe is not loaded due to previous errors.")
+    missing_columns = [col for col in required_columns if col not in df.columns]
+    if missing_columns:
+        raise ValueError(f"Missing required columns: {missing_columns}")
+
+@st.cache_data(ttl=3600)
+def create_cocorahs_dataframe():
+    try:
+        url = "http://localhost:5001/api/cocorahs"
+        response = requests.get(url)
+        response.raise_for_status()
+        raw_data = response.json()
+
+        if isinstance(raw_data, dict) and 'results' in raw_data:
+            results = raw_data['results']
+        elif isinstance(raw_data, list):
+            results = raw_data
+        else:
+            raise ValueError("Unexpected JSON structure from API")
+
+        df = pd.DataFrame(results)
+        df = df.dropna(how="all")
+
+        # Fill only numeric NaNs with 0, leave timestamps intact
+        for col in df.select_dtypes(include='number').columns:
+            df[col] = df[col].fillna(0)
+
+        return df
+    except requests.RequestException as e:
+        print(f"Error fetching CoCoRaHS data: {str(e)}")
+        return pd.DataFrame()
+
+
+def create_cocorahs_precip_bar_chart():
+    try:
+        df = create_cocorahs_dataframe()
+        if df.empty or 'TotalPrecipAmt' not in df.columns or 'StationNumber' not in df.columns:
+            raise ValueError("Missing required data columns in CoCoRaHS dataset.")
+
+        df['TotalPrecipAmt'] = pd.to_numeric(df['TotalPrecipAmt'], errors='coerce').fillna(0)
+        grouped = df.groupby('StationNumber')['TotalPrecipAmt'].sum().reset_index()
+        grouped = grouped.sort_values('TotalPrecipAmt', ascending=False)
+
+
+        fig = px.bar(
+            grouped,
+            x='StationNumber',
+            y='TotalPrecipAmt',
+            labels={"TotalPrecipAmt": "Total Precipitation (mm)", "StationNumber": "Station"},
+            title="Total Precipitation per Station"
+        )
+        return fig
+    except Exception as e:
+        print(f"Error in create_cocorahs_precip_bar_chart: {str(e)}")
+        raise
+
+def create_cocorahs_observation_count_chart():
+    try:
+        df = create_cocorahs_dataframe()
+        if df.empty or 'DateTimeStamp' not in df.columns:
+            raise ValueError("Missing required DateTimeStamp column.")
+
+        df['DateTimeStamp'] = pd.to_datetime(df['DateTimeStamp'], errors='coerce')
+        count_df = df.groupby(df['DateTimeStamp'].dt.date).size().reset_index(name='Count')
+        count_df['DateTimeStamp'] = pd.to_datetime(count_df['DateTimeStamp'])
+
+        fig = px.line(
+            count_df,
+            x='DateTimeStamp',
+            y='Count',
+            markers=True,
+            title="Observation Counts Over Time",
+            labels={"DateTimeStamp": "Date", "Count": "# of Observations"}
+        )
+        return fig
+    except Exception as e:
+        print(f"Error in create_cocorahs_observation_count_chart: {str(e)}")
         raise

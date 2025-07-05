@@ -187,6 +187,15 @@ function App() {
                 <h2>Temperature Line Graph</h2>
                 <PlotDisplay plotType="temperature"/>
               </div>
+              <div className="visualization-item">
+              <h2>CoCoRaHS Observation Count</h2>
+              <PlotDisplay plotType="cocorahs_observation_count" />
+              </div>
+              <div className="visualization-item">
+               <h2>CoCoRaHS Precipitation per Station</h2>
+              <PlotDisplay plotType="cocorahs_precip" />
+      </div>
+
             </div>
           </div>
         )}

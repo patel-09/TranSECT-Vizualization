@@ -188,12 +188,12 @@ function App() {
                 <PlotDisplay plotType="temperature"/>
               </div>
               <div className="visualization-item">
-              <h2>CoCoRaHS Observation Count</h2>
-              <PlotDisplay plotType="cocorahs_observation_count" />
+              <h2>Precipitation vs. Snowfall</h2>
+              <PlotDisplay plotType="precip-vs-snow" />
               </div>
               <div className="visualization-item">
-               <h2>CoCoRaHS Precipitation per Station</h2>
-              <PlotDisplay plotType="cocorahs_precip" />
+               <h2>Snowpack Depth Trend</h2>
+              <PlotDisplay plotType="snowpack-depth" />
       </div>
 
             </div>

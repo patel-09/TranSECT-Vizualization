@@ -771,73 +771,99 @@ def validate_dataframe(required_columns):
 @st.cache_data(ttl=3600)
 def create_cocorahs_dataframe():
     try:
-        url = "http://localhost:5001/api/cocorahs"
-        response = requests.get(url)
+        url = "http://localhost:5000/api/cocorahs"
+        response = requests.get(url, timeout=10)
         response.raise_for_status()
         raw_data = response.json()
 
-        if isinstance(raw_data, dict) and 'results' in raw_data:
-            results = raw_data['results']
-        elif isinstance(raw_data, list):
-            results = raw_data
-        else:
-            raise ValueError("Unexpected JSON structure from API")
+        # API may be {"results":[…]} or just […]
+        results = raw_data["results"] if isinstance(raw_data, dict) else raw_data
+        df = pd.DataFrame(results).dropna(how="all")
 
-        df = pd.DataFrame(results)
-        df = df.dropna(how="all")
+        if df.empty:
+            return df
 
-        # Fill only numeric NaNs with 0, leave timestamps intact
-        for col in df.select_dtypes(include='number').columns:
+        # ── 1. turn literal "NA" strings → <NA> ──────────────────────────────
+        df.replace("NA", pd.NA, inplace=True)
+
+        # ── 2. cast numeric-looking columns to float ─────────────────────────
+        numeric_candidates = [
+            "precipitation", "snowfall_24hr", "snowfall_24hr_swe",
+            "snowfall_24hr_slr", "snowpack_depth", "snowpack_swe",
+            "snowpack_density"
+        ]
+        for col in numeric_candidates:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+
+        # ── 3. build a combined timestamp once (optional but handy) ─────────
+        if {"date", "time"}.issubset(df.columns):
+            df["timestamp"] = pd.to_datetime(
+                df["date"] + " " + df["time"], errors="coerce"
+            )
+        elif "date" in df.columns:
+            df["timestamp"] = pd.to_datetime(df["date"], errors="coerce")
+
+        # ── 4. (optional) fill numeric NaNs with 0 for chart safety ─────────
+        for col in df.select_dtypes(include="number").columns:
             df[col] = df[col].fillna(0)
 
         return df
+
     except requests.RequestException as e:
-        print(f"Error fetching CoCoRaHS data: {str(e)}")
+        print(f"Error fetching CoCoRaHS data: {e}")
         return pd.DataFrame()
 
 
-def create_cocorahs_precip_bar_chart():
-    try:
-        df = create_cocorahs_dataframe()
-        if df.empty or 'TotalPrecipAmt' not in df.columns or 'StationNumber' not in df.columns:
-            raise ValueError("Missing required data columns in CoCoRaHS dataset.")
+def create_precip_vs_snow_bar_chart():
+    df = create_cocorahs_dataframe()
+    need = {"precipitation", "snowfall_24hr", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
 
-        df['TotalPrecipAmt'] = pd.to_numeric(df['TotalPrecipAmt'], errors='coerce').fillna(0)
-        grouped = df.groupby('StationNumber')['TotalPrecipAmt'].sum().reset_index()
-        grouped = grouped.sort_values('TotalPrecipAmt', ascending=False)
+    # Sum by day
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)[
+                 ["precipitation", "snowfall_24hr"]
+             ].sum()
+             .reset_index()
+             .rename(columns={"date": "obs_date"}))
 
+    fig = px.bar(
+        daily,
+        x="obs_date",
+        y=["precipitation", "snowfall_24hr"],
+        barmode="group",
+        labels={
+            "value": "Amount",
+            "obs_date": "Date",
+            "variable": "Metric"
+        },
+        title="Daily Liquid Precipitation vs. New Snowfall Depth"
+    )
+    fig.update_layout(legend_title_text="")
+    return fig
 
-        fig = px.bar(
-            grouped,
-            x='StationNumber',
-            y='TotalPrecipAmt',
-            labels={"TotalPrecipAmt": "Total Precipitation (mm)", "StationNumber": "Station"},
-            title="Total Precipitation per Station"
-        )
-        return fig
-    except Exception as e:
-        print(f"Error in create_cocorahs_precip_bar_chart: {str(e)}")
-        raise
+def create_snowpack_depth_trend_chart():
+    df = create_cocorahs_dataframe()
+    need = {"snowpack_depth", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
 
-def create_cocorahs_observation_count_chart():
-    try:
-        df = create_cocorahs_dataframe()
-        if df.empty or 'DateTimeStamp' not in df.columns:
-            raise ValueError("Missing required DateTimeStamp column.")
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)["snowpack_depth"]
+               .max()          # if multiple obs per day, keep max depth
+               .reset_index()
+               .rename(columns={"date": "obs_date"}))
 
-        df['DateTimeStamp'] = pd.to_datetime(df['DateTimeStamp'], errors='coerce')
-        count_df = df.groupby(df['DateTimeStamp'].dt.date).size().reset_index(name='Count')
-        count_df['DateTimeStamp'] = pd.to_datetime(count_df['DateTimeStamp'])
-
-        fig = px.line(
-            count_df,
-            x='DateTimeStamp',
-            y='Count',
-            markers=True,
-            title="Observation Counts Over Time",
-            labels={"DateTimeStamp": "Date", "Count": "# of Observations"}
-        )
-        return fig
-    except Exception as e:
-        print(f"Error in create_cocorahs_observation_count_chart: {str(e)}")
-        raise
+    fig = px.line(
+        daily,
+        x="obs_date",
+        y="snowpack_depth",
+        markers=True,
+        labels={
+            "obs_date": "Date",
+            "snowpack_depth": "Snowpack Depth (cm)"
+        },
+        title="Snowpack Depth Trend"
+    )
+    fig.update_traces(mode="lines+markers")
+    return fig

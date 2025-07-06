@@ -30,8 +30,8 @@ from visualisation_scripts.visualization_functions import (
     create_temperature_plot,
     create_stream_graph,
     create_beach_profile_heatmap,
-    create_cocorahs_precip_bar_chart,
-    create_cocorahs_observation_count_chart
+    create_precip_vs_snow_bar_chart,
+    create_snowpack_depth_trend_chart
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -218,38 +218,26 @@ def get_beach_profile_heatmap():
         print(f"Error creating beach profile heatmap: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/api/cocorahs")
-def get_cocorahs_data():
-    try:
-        with open("data/CoCoRaHS_FullReport.json") as f:
-            data = json.load(f)
-        if isinstance(data, list):
-            return jsonify(data)
-        elif isinstance(data, dict) and "results" in data:
-            return jsonify(data["results"])
-        return jsonify({"error": "Unexpected data format in CoCoRaHS JSON."}), 500
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
 
 
-@app.route('/plots/cocorahs_precip', methods=['GET'])
-def get_cocorahs_precip_bar_chart():
+@app.route('/plots/precip-vs-snow', methods=['GET'])
+def get_cocorahs_snowfall_vs_precip_chart():
     try:
-        fig = create_cocorahs_precip_bar_chart()
+        fig = create_precip_vs_snow_bar_chart()
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
         return jsonify(graphJSON)
     except Exception as e:
-        print(f"Error creating CoCoRaHS precipitation chart: {str(e)}")
+        print(f"Error creating CoCoRaHS snowfall-vs-SWE chart: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
-@app.route('/plots/cocorahs_observation_count', methods=['GET'])
-def get_cocorahs_observation_count_chart():
+@app.route('/plots/snowpack-depth', methods=['GET'])
+def get_cocorahs_snowpack_chart():
     try:
-        fig = create_cocorahs_observation_count_chart()
+        fig = create_snowpack_depth_trend_chart()
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
         return jsonify(graphJSON)
     except Exception as e:
-        print(f"Error creating CoCoRaHS observation count chart: {str(e)}")
+        print(f"Error creating CoCoRaHS SLR chart: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/')

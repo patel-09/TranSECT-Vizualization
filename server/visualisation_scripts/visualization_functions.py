@@ -1,4 +1,5 @@
 import plotly.express as px
+import requests
 import pandas as pd
 import os
 import numpy as np  
@@ -7,6 +8,7 @@ import plotly.figure_factory as ff
 from scipy.cluster.hierarchy import dendrogram, linkage
 import json
 from scipy.interpolate import make_interp_spline
+from plotly.subplots import make_subplots
 
 
 # Define file path dynamically
@@ -100,6 +102,107 @@ def create_litter_histogram():
         print(f"Error in create_litter_histogram: {str(e)}")
         raise
 
+def create_wundergroundHours_dataframe():
+    try:
+        url = "http://localhost:5001/api/wunderground_hour"
+        response = requests.get(url)
+        response .raise_for_status()
+
+        data = response.json()
+        df = pd.DataFrame(data)
+
+        df = df.dropna(how="all")
+        df = df.fillna(0)
+
+        return df
+    except requests.RequestException as e:
+        print(f"Error fetching wunderground hours data: {str(e)}")
+        return pd.DataFrame()
+    
+def create_wunderground_hours_dashboard():
+    try:
+        df = create_wundergroundHours_dataframe()
+        if df.empty:
+            raise ValueError("No data available for Wunderground hours.")
+
+        df["datetime"] = pd.to_datetime(
+            df["date"].astype(str) + " " + df["time"].astype(str),
+            format="%Y%m%d %H:%M:%S", errors="coerce"
+        )
+        df = df.sort_values("datetime")
+
+        for col in ["temperature", "dew_point", "wind_speed",
+                    "wind_gust", "wind_direction",
+                    "pressure", "precipitation"]:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+
+        df["precip_cum"] = df["precipitation"].fillna(0).cumsum()
+
+        fig = make_subplots(
+            rows=5, cols=1, shared_xaxes=True, vertical_spacing=0.03,
+            subplot_titles=(
+                "Temperature & Dew Point (°C)",
+                "Wind Speed & Gust (km/h)",
+                "Wind Direction (°)",
+                "Precip Accum / Rate (mm)",
+                "Pressure (hPa)"
+            )
+        )
+
+        fig.add_scatter(x=df["datetime"], y=df["temperature"],
+                        mode="lines", name="Temperature", row=1, col=1)
+        fig.add_scatter(x=df["datetime"], y=df["dew_point"],
+                        mode="lines", name="Dew Point", row=1, col=1)
+
+        fig.add_scatter(x=df["datetime"], y=df["wind_speed"],
+                        mode="lines", name="Wind Speed", row=2, col=1)
+        if df["wind_gust"].notna().any():
+            fig.add_scatter(x=df["datetime"], y=df["wind_gust"],
+                            mode="markers", name="Wind Gust",
+                            marker=dict(symbol="diamond"), row=2, col=1)
+
+        df["wind_direction"] = pd.to_numeric(df["wind_direction"], errors="coerce")
+        wind_df = df.dropna(subset=["wind_direction"])
+
+        fig.add_scatter(
+            x=wind_df["datetime"],
+            y=wind_df["wind_direction"],
+            mode="markers",
+            name="wind_direction",
+            marker=dict(size=12, color="red"),
+            row=3, col=1
+        )
+
+        fig.update_yaxes(
+        range=[0, 360],
+        tickvals=[0, 90, 180, 270, 360],
+        ticktext=["N", "E", "S", "W", "N"],
+        row=3, col=1
+        )
+
+        fig.add_bar(x=df["datetime"], y=df["precipitation"],
+                    name="Precip Rate", row=4, col=1, opacity=0.4)
+        fig.add_scatter(x=df["datetime"], y=df["precip_cum"],
+                        mode="lines", name="Precip Accum",
+                        row=4, col=1)
+
+        fig.add_scatter(x=df["datetime"], y=df["pressure"],
+                        mode="lines", name="Pressure",
+                        row=5, col=1)
+
+        fig.update_layout(
+            title="Weather Graph Hourly",
+            hovermode="x unified",
+            height=900,
+            legend=dict(orientation="h", y=-0.07),
+            margin=dict(l=60, r=30, t=80, b=60)
+        )
+        return fig
+    except Exception as e:
+        print(f"Error creating WU-hours dashboard: {str(e)}")
+        raise
+    
 def create_beach_width_bar_chart():
     """Creates an interactive bar chart of average beach width by region."""
     try:
@@ -464,7 +567,7 @@ def create_time_plot():
             xaxis_title="Time of Day",
             yaxis_title="Temperature (°C) / Dew Point (°C)",
             hovermode='x unified',
-            height=500
+            height=f
         )
         return fig
     except Exception as e:

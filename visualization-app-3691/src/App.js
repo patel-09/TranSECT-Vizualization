@@ -203,6 +203,12 @@ function App() {
             </div>
           </div>
         )}
+
+          <div className="visualization-item">
+            <h2> wunderground_hours_dashboard</h2>
+            <PlotDisplay plotType="wunderground_hours_dashboard" />
+          </div>
+
       </section>
  
       <footer className="app-footer">

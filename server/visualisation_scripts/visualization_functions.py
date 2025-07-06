@@ -104,7 +104,7 @@ def create_litter_histogram():
 
 def create_wundergroundHours_dataframe():
     try:
-        url = "http://localhost:5001/api/wunderground_hour"
+        url = "http://localhost:5000/api/wunderground_hour"
         response = requests.get(url)
         response .raise_for_status()
 

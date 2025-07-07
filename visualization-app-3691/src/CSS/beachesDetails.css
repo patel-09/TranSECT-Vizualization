@@ -1,0 +1,181 @@
+.beach-details-container {
+  background-color: white;
+  padding: 20px 0;
+}
+
+.beach-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+}
+
+.logo {
+  width: 80px;
+  height: auto;
+  margin-right: 20px;
+}
+
+.header-title {
+  background-color: #125c77;
+  color: white;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  flex: 1;
+  text-align: center;
+}
+
+.beach-details {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.beach-details h2 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.beach-details p {
+  font-size: 14px;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+.waves-currents-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.section-box {
+  flex: 1;
+  min-width: 300px;
+  margin: 10px;
+}
+
+.section-box h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: red;
+}
+
+.section-box p {
+  font-size: 12px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.placeholder-box {
+  background-color: #f0f0f0;
+  height: 200px;
+  border: 1px dashed #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: gray;
+  font-style: italic;
+}
+
+.vegetation-section {
+  padding: 20px;
+}
+
+.vegetation-section h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  color: darkblue;
+}
+
+.vegetation-section p {
+  font-size: 12px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.legend {
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 15px;
+  color: white;
+}
+
+.legend-item.native {
+  background-color: #1f78b4;
+}
+
+.legend-item.exotic {
+  background-color: #e66101;
+}
+
+.legend-item.invasive {
+  background-color: #a31c64;
+}
+
+.species-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center; /* center the grid */
+}
+
+.species-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px; /* updated width */
+  background-color: transparent;
+}
+
+.species-image-placeholder {
+  width: 200px; /* updated width */
+  height: 180px; /* updated height */
+  background-color: #c4c4c4;
+  border: 1px dashed #999;
+}
+
+.species-label {
+  margin-top: 4px;
+  width: 100%;
+  text-align: center;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.species-card.native .species-label {
+  background-color: #1f78b4;
+}
+
+.species-card.exotic .species-label {
+  background-color: #e66101;
+}
+
+.species-card.invasive .species-label {
+  background-color: #a31c64;
+}
+
+
+.species-card.native .species-label {
+  background-color: #1f78b4;
+}
+
+.species-card.exotic .species-label {
+  background-color: #e66101;
+}
+
+.species-card.invasive .species-label {
+  background-color: #a31c64;
+}
+
+

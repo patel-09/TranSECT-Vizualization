@@ -31,6 +31,23 @@ def validate_dataframe(required_columns):
     if missing_columns:
         raise ValueError(f"Missing required columns: {missing_columns}")
 
+def create_beach_profile_dataframe():
+    try:
+        url = "http://localhost:5000/api/beach_profile"
+        response = requests.get(url)
+        response .raise_for_status()
+ 
+        data = response.json()
+        df = pd.DataFrame(data)
+ 
+        df = df.dropna(how="all")
+        df = df.fillna(0)
+ 
+        return df
+    except requests.RequestException as e:
+        print(f"Error fetching beach profile data: {str(e)}")
+        return pd.DataFrame()
+ 
 def create_scatter_plot():
     """Creates an interactive scatter plot of beach characteristics"""    
     validate_dataframe(['Cliff height', 'Vegetation cover', 'Region'])
@@ -867,3 +884,135 @@ def create_snowpack_depth_trend_chart():
     )
     fig.update_traces(mode="lines+markers")
     return fig
+
+def create_beach_profile_heatmap_from_api():
+    try:
+        df = create_beach_profile_dataframe()
+        if df.empty:
+            raise ValueError("No data available")
+ 
+        beaches = df["beach"].tolist()
+        profiles = df["profile_data"].tolist()
+ 
+        heights_profiles = []
+        for profile in profiles:
+            heights = []
+            for point in profile:
+                if isinstance(point, dict) and "height" in point:
+                    heights.append(point["height"])
+                else:
+                    heights.append(float('nan'))
+            heights_profiles.append(heights)
+        max_length = max(len(h) for h in heights_profiles)
+        padded_profiles = [
+            h + [float('nan')] * (max_length - len(h))
+            for h in heights_profiles
+        ]
+ 
+        fig = px.imshow(
+            padded_profiles,
+            y=beaches,
+            color_continuous_scale="Viridis",
+            labels={"color": "Height"}
+        )
+        fig.update_layout(
+            xaxis_title="Profile Points",
+            yaxis_title="Beach",
+            height=600,
+            coloraxis_colorbar=dict(title="Height")
+        )
+        return fig
+    except Exception as e:
+        print(f"Error creating beach profile heatmap from API: {str(e)}")
+        raise
+ 
+def create_beach_profile_interactive_map():
+    try:
+        df = create_beach_profile_dataframe()
+        if df.empty:
+            raise ValueError("No data available")
+ 
+        latt, long, names, sizes = [], [], [], []
+ 
+        for idx, row in df.iterrows():
+    
+            loc = row.get("location", "")
+            try:
+                lat, lon = map(float, loc.split()[:2])
+            except Exception:
+                continue  
+ 
+            profile = row.get("profile_data", [])
+            max_profile_length = max(
+                [point.get("profile_length", 0) for point in profile if isinstance(point, dict)],
+                default=0
+            )
+ 
+            latt.append(lat)
+            long.append(lon)
+            names.append(row.get("beach", "Unknown"))
+            sizes.append(abs(max_profile_length))  
+ 
+        fig = go.Figure(go.Scattermapbox(
+            lat=latt,
+            lon=long,
+            mode='markers',
+            marker=go.scattermapbox.Marker(
+                size=sizes,
+                color=sizes,
+                colorscale='Viridis',
+                showscale=True,
+                colorbar=dict(title="Max Profile Length")
+            ),
+            text=names,
+            hoverinfo='text'
+        ))
+ 
+        fig.update_layout(
+            mapbox=dict(
+                style="open-street-map",
+                center=dict(lat=np.mean(latt), lon=np.mean(long)),
+                zoom=7
+            ),
+            margin={"r":0,"t":0,"l":0,"b":0}
+        )
+ 
+        return fig
+    except Exception as e:
+        print(f"Error creating interactive map: {str(e)}")
+        raise
+ 
+def create_beach_profile_line_plot():
+    try:
+        df = create_beach_profile_dataframe()
+        if df.empty:
+            raise ValueError("No data available.")
+ 
+        fig = go.Figure()
+ 
+        for idx, row in df.iterrows():
+            beach_name = row.get("beach", f"Beach {idx+1}")
+            profile = row.get("profile_data", [])
+            points = [point.get("point", i) for i, point in enumerate(profile) if isinstance(point, dict)]
+            total_heights = [point.get("total_height", 0) for point in profile if isinstance(point, dict)]
+ 
+            if points and total_heights:
+                fig.add_trace(go.Scatter(
+                    x=points,
+                    y=total_heights,
+                    mode='lines+markers',
+                    name=beach_name
+                ))
+ 
+        fig.update_layout(
+            title="Total Height by Profile Point",
+            xaxis_title="Point",
+            yaxis_title="Total Height",
+            legend_title="Beach",
+            hovermode="x unified"
+        )
+ 
+        return fig
+    except Exception as e:
+        print(f"Error creating multi-line profile plot: {str(e)}")
+        raise

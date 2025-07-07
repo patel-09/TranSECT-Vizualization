@@ -212,6 +212,22 @@ function App() {
             </div>
           </div>
         )}
+
+              <div className="visualization-items-container">
+            <div className="visualization-item">
+              <h2>Beach Profile Map</h2>
+              <PlotDisplay plotType="beach_profile_map" />
+            </div>
+            <div className="visualization-item">
+              <h2>Beach Profile Line Plot</h2>
+              <PlotDisplay plotType="beach_profile_line" />
+            </div>
+            <div className="visualization-item">
+             <h2>Beach Profile Heatmap </h2>
+             <PlotDisplay plotType="beach_profile_heatmap_api" />
+            </div>
+        </div>
+        
       </section>
  
       <footer className="app-footer">

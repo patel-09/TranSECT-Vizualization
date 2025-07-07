@@ -187,6 +187,15 @@ function App() {
                 <h2>Temperature Line Graph</h2>
                 <PlotDisplay plotType="temperature"/>
               </div>
+              <div className="visualization-item">
+              <h2>Precipitation vs. Snowfall</h2>
+              <PlotDisplay plotType="precip-vs-snow" />
+              </div>
+              <div className="visualization-item">
+               <h2>Snowpack Depth Trend</h2>
+              <PlotDisplay plotType="snowpack-depth" />
+      </div>
+
             </div>
           </div>
         )}

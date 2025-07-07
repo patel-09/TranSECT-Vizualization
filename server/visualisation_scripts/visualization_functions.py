@@ -7,6 +7,9 @@ import plotly.figure_factory as ff
 from scipy.cluster.hierarchy import dendrogram, linkage
 import json
 from scipy.interpolate import make_interp_spline
+import requests
+import streamlit as st
+
 
 
 # Define file path dynamically
@@ -747,3 +750,120 @@ def create_beach_profile_heatmap():
     except Exception as e:
         print(f"Error creating beach profile heatmap: {str(e)}")
         raise
+
+# Define file path dynamically
+csv_path = os.path.join(os.path.dirname(__file__),  "..", "data", "General List (CSES-NS-Summary-Evaluations).csv")   
+
+# Load dataset
+try:
+    df = pd.read_csv(csv_path)
+except Exception as e:
+    print(f"Error loading CSV file: {str(e)}")
+    df = None  # Prevent further processing if loading fails
+
+def validate_dataframe(required_columns):
+    if df is None:
+        raise ValueError("Dataframe is not loaded due to previous errors.")
+    missing_columns = [col for col in required_columns if col not in df.columns]
+    if missing_columns:
+        raise ValueError(f"Missing required columns: {missing_columns}")
+
+@st.cache_data(ttl=3600)
+def create_cocorahs_dataframe():
+    try:
+        url = "http://localhost:5000/api/cocorahs"
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+        raw_data = response.json()
+
+        # API may be {"results":[…]} or just […]
+        results = raw_data["results"] if isinstance(raw_data, dict) else raw_data
+        df = pd.DataFrame(results).dropna(how="all")
+
+        if df.empty:
+            return df
+
+        # ── 1. turn literal "NA" strings → <NA> ──────────────────────────────
+        df.replace("NA", pd.NA, inplace=True)
+
+        # ── 2. cast numeric-looking columns to float ─────────────────────────
+        numeric_candidates = [
+            "precipitation", "snowfall_24hr", "snowfall_24hr_swe",
+            "snowfall_24hr_slr", "snowpack_depth", "snowpack_swe",
+            "snowpack_density"
+        ]
+        for col in numeric_candidates:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+
+        # ── 3. build a combined timestamp once (optional but handy) ─────────
+        if {"date", "time"}.issubset(df.columns):
+            df["timestamp"] = pd.to_datetime(
+                df["date"] + " " + df["time"], errors="coerce"
+            )
+        elif "date" in df.columns:
+            df["timestamp"] = pd.to_datetime(df["date"], errors="coerce")
+
+        # ── 4. (optional) fill numeric NaNs with 0 for chart safety ─────────
+        for col in df.select_dtypes(include="number").columns:
+            df[col] = df[col].fillna(0)
+
+        return df
+
+    except requests.RequestException as e:
+        print(f"Error fetching CoCoRaHS data: {e}")
+        return pd.DataFrame()
+
+
+def create_precip_vs_snow_bar_chart():
+    df = create_cocorahs_dataframe()
+    need = {"precipitation", "snowfall_24hr", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
+
+    # Sum by day
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)[
+                 ["precipitation", "snowfall_24hr"]
+             ].sum()
+             .reset_index()
+             .rename(columns={"date": "obs_date"}))
+
+    fig = px.bar(
+        daily,
+        x="obs_date",
+        y=["precipitation", "snowfall_24hr"],
+        barmode="group",
+        labels={
+            "value": "Amount",
+            "obs_date": "Date",
+            "variable": "Metric"
+        },
+        title="Daily Liquid Precipitation vs. New Snowfall Depth"
+    )
+    fig.update_layout(legend_title_text="")
+    return fig
+
+def create_snowpack_depth_trend_chart():
+    df = create_cocorahs_dataframe()
+    need = {"snowpack_depth", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
+
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)["snowpack_depth"]
+               .max()          # if multiple obs per day, keep max depth
+               .reset_index()
+               .rename(columns={"date": "obs_date"}))
+
+    fig = px.line(
+        daily,
+        x="obs_date",
+        y="snowpack_depth",
+        markers=True,
+        labels={
+            "obs_date": "Date",
+            "snowpack_depth": "Snowpack Depth (cm)"
+        },
+        title="Snowpack Depth Trend"
+    )
+    fig.update_traces(mode="lines+markers")
+    return fig

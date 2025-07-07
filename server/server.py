@@ -30,6 +30,7 @@ from visualisation_scripts.visualization_functions import (
     create_temperature_plot,
     create_stream_graph,
     create_beach_profile_heatmap,
+    create_wunderground_hours_dashboard,
     create_precip_vs_snow_bar_chart,
     create_snowpack_depth_trend_chart,
     create_beach_profile_heatmap_from_api,
@@ -45,6 +46,16 @@ def get_scatter_plot():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating scatter plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/wunderground_hours_dashboard', methods=['GET'])
+def get_wunderground_hours_dashboard():
+    try:
+        fig = create_wunderground_hours_dashboard()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating WU-hours dashboard: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/plots/box', methods=['GET'])

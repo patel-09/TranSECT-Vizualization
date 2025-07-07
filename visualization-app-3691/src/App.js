@@ -187,6 +187,15 @@ function App() {
                 <h2>Temperature Line Graph</h2>
                 <PlotDisplay plotType="temperature"/>
               </div>
+              <div className="visualization-item">
+              <h2>Precipitation vs. Snowfall</h2>
+              <PlotDisplay plotType="precip-vs-snow" />
+              </div>
+              <div className="visualization-item">
+               <h2>Snowpack Depth Trend</h2>
+              <PlotDisplay plotType="snowpack-depth" />
+      </div>
+
             </div>
           </div>
         )}
@@ -204,11 +213,25 @@ function App() {
           </div>
         )}
 
-          <div className="visualization-item">
-            <h2> wunderground_hours_dashboard</h2>
-            <PlotDisplay plotType="wunderground_hours_dashboard" />
-          </div>
+        <div className="visualization-item">
+          <h2> wunderground_hours_dashboard</h2>
+          <PlotDisplay plotType="wunderground_hours_dashboard" />
+        </div>
 
+        <div className="visualization-items-container">
+          <div className="visualization-item">
+            <h2>Beach Profile Map</h2>
+            <PlotDisplay plotType="beach_profile_map" />
+          </div>
+          <div className="visualization-item">
+            <h2>Beach Profile Line Plot</h2>
+            <PlotDisplay plotType="beach_profile_line" />
+          </div>
+          <div className="visualization-item">
+            <h2>Beach Profile Heatmap </h2>
+            <PlotDisplay plotType="beach_profile_heatmap_api" />
+          </div>
+        </div>
       </section>
  
       <footer className="app-footer">

@@ -31,6 +31,11 @@ from visualisation_scripts.visualization_functions import (
     create_stream_graph,
     create_beach_profile_heatmap,
     create_wunderground_hours_dashboard,
+    create_precip_vs_snow_bar_chart,
+    create_snowpack_depth_trend_chart,
+    create_beach_profile_heatmap_from_api,
+    create_beach_profile_interactive_map,
+    create_beach_profile_line_plot,
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -146,10 +151,9 @@ def get_vegetation_cover_dendrogram():
     except Exception as e:
         print(f"Error creating vegetation cover dendrogram: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/density', methods=['GET'])
 def get_density_map():
-    """Returns the interactive density map"""
     try:
         fig = create_density_map()
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
@@ -157,7 +161,7 @@ def get_density_map():
     except Exception as e:
         print(f"Error creating density map: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/rose', methods=['GET'])
 def get_rose_diagram():
     try:
@@ -167,7 +171,7 @@ def get_rose_diagram():
     except Exception as e:
         print(f"Error creating rose diagram: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/text', methods=['GET'])
 def get_text_table():
     try:
@@ -187,7 +191,7 @@ def get_sediment_distribution():
     except Exception as e:
         print(f"Error creating sediment distribution: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/time', methods=['GET'])
 def get_time_plot():
     try:
@@ -197,7 +201,6 @@ def get_time_plot():
     except Exception as e:
         print(f"Error creating time plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
 
 @app.route('/plots/stream', methods=['GET'])
 def get_stream_graph():
@@ -206,7 +209,7 @@ def get_stream_graph():
         graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
         return jsonify(graphJSON)
     except Exception as e:
-        print(f"Error creating text table: {str(e)}")
+        print(f"Error creating stream graph: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/plots/temperature', methods=['GET'])
@@ -218,7 +221,7 @@ def get_temperature_plot():
     except Exception as e:
         print(f"Error creating temperature plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
-    
+
 @app.route('/plots/heatmap', methods=['GET'])
 def get_beach_profile_heatmap():
     try:
@@ -229,13 +232,62 @@ def get_beach_profile_heatmap():
         print(f"Error creating beach profile heatmap: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
+
+
+@app.route('/plots/precip-vs-snow', methods=['GET'])
+def get_cocorahs_snowfall_vs_precip_chart():
+    try:
+        fig = create_precip_vs_snow_bar_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS snowfall-vs-SWE chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/snowpack-depth', methods=['GET'])
+def get_cocorahs_snowpack_chart():
+    try:
+        fig = create_snowpack_depth_trend_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS SLR chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/beach_profile_heatmap_api', methods=['GET'])
+def get_beach_profile_heatmap_from_api():
+    try:
+        fig = create_beach_profile_heatmap_from_api()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating beach profile heatmap from API: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+ 
+@app.route('/plots/beach_profile_map', methods=['GET'])
+def get_beach_profile_map():
+    try:
+        fig = create_beach_profile_interactive_map()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating beach profile map: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+ 
+@app.route('/plots/beach_profile_line', methods=['GET'])
+def get_beach_profile_line():
+    try:
+        fig = create_beach_profile_line_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating multi-line profile plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
 @app.route('/')
 def index():
     return 'Transect Visualizer Backend is running!'
 
 if __name__ == '__main__':
-    import os
     port = int(os.environ.get('PORT', 5001))  # Fallback to 5001 locally
     app.run(host='0.0.0.0', port=port)
-
-

@@ -31,7 +31,10 @@ from visualisation_scripts.visualization_functions import (
     create_stream_graph,
     create_beach_profile_heatmap,
     create_precip_vs_snow_bar_chart,
-    create_snowpack_depth_trend_chart
+    create_snowpack_depth_trend_chart,
+    create_beach_profile_heatmap_from_api,
+    create_beach_profile_interactive_map,
+    create_beach_profile_line_plot,
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -238,6 +241,36 @@ def get_cocorahs_snowpack_chart():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating CoCoRaHS SLR chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/beach_profile_heatmap_api', methods=['GET'])
+def get_beach_profile_heatmap_from_api():
+    try:
+        fig = create_beach_profile_heatmap_from_api()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating beach profile heatmap from API: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+ 
+@app.route('/plots/beach_profile_map', methods=['GET'])
+def get_beach_profile_map():
+    try:
+        fig = create_beach_profile_interactive_map()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating beach profile map: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+ 
+@app.route('/plots/beach_profile_line', methods=['GET'])
+def get_beach_profile_line():
+    try:
+        fig = create_beach_profile_line_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating multi-line profile plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
 
 @app.route('/')

@@ -5,7 +5,7 @@ import os
 import numpy as np  
 import plotly.graph_objects as go
 import plotly.figure_factory as ff
-from scipy.cluster.hierarchy import dendrogram, linkage
+from scipy.cluster.hierarchy import linkage
 import json
 from scipy.interpolate import make_interp_spline
 from plotly.subplots import make_subplots
@@ -569,30 +569,6 @@ def create_density_map():
 
     return fig
 
-def create_time_plot():
-    """Creates an interactive temperature and dew point plot"""
-    try:
-        file_path = os.path.join(os.path.dirname(__file__), "..", "data", "Date_Timeplot.csv")
-        df = pd.read_csv(file_path)
-        df["Time"] = pd.to_datetime(df["Time"], format="%I:%M %p")
-
-        for col in ["Temperature(C)", "Dew Point (C)"]:
-            df[col] = df[col].str.replace("°C", "").astype(float)
-
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=df["Time"], y=df["Temperature(C)"], name="Temperature (°C)", mode='lines+markers'))
-        fig.add_trace(go.Scatter(x=df["Time"], y=df["Dew Point (C)"], name="Dew Point (°C)", mode='lines+markers'))
-
-        fig.update_layout(
-            xaxis_title="Time of Day",
-            yaxis_title="Temperature (°C) / Dew Point (°C)",
-            hovermode='x unified',
-            height=f
-        )
-        return fig
-    except Exception as e:
-        print(f"Error creating time plot: {str(e)}")
-        raise
 
 def create_text_table():
     """Creates an interactive visualization of the text table data"""
@@ -1119,3 +1095,165 @@ def create_beach_profile_line_plot():
     except Exception as e:
         print(f"Error creating multi-line profile plot: {str(e)}")
         raise
+
+@st.cache_data(ttl=3600)
+def create_wundergrounddays_dataframe():
+    try:
+        url = "http://localhost:5000/api/wunderground_day"
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+
+        data = response.json()
+
+        if not data:
+            print("⚠️ Error fetching wunderground day data.")
+            return pd.DataFrame()
+
+        df = pd.DataFrame(data)
+
+        # Clean & convert time columns
+        df["observation_time"] = pd.to_datetime(df["observation_time"], errors='coerce')
+        df["data_uploaded_at"] = pd.to_datetime(df["data_uploaded_at"], errors='coerce')
+
+        # remove rows without a valid observation_time
+        df = df.dropna(subset=["observation_time"])
+
+        # Sort chronologically
+        df = df.sort_values("observation_time")
+
+        return df
+
+    except Exception as e:
+        print(f"Error loading data from wunderground: {str(e)}")
+        return pd.DataFrame()
+    
+def create_daily_dew_point_plot():
+    df = create_wundergrounddays_dataframe()
+    fig = go.Figure()
+
+    if not df.empty:
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=df["temperature"],
+            mode='lines+markers',
+            name="Temperature (°C)",
+            line=dict(color='red')
+        ))
+
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=df["dew_point"],
+            mode='lines+markers',
+            name="Dew Point (°C)",
+            line=dict(color='green')
+        ))
+
+    fig.update_layout(
+        title="Temperature and Dew Point (Multi-Day)",
+        xaxis_title="Time",
+        yaxis_title="°C",
+        template="plotly_white",
+        xaxis=dict(rangeslider=dict(visible=True), type="date")
+    )
+    return fig
+
+def create_daily_wind_speed_plot():
+    df = create_wundergrounddays_dataframe()
+    fig = go.Figure()
+
+    if not df.empty:
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=df["wind_speed"],
+            mode='lines+markers',
+            name="Wind Speed (km/h)",
+            line=dict(color='blue')
+        ))
+
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=df["wind_gust"],
+            mode='lines+markers',
+            name="Wind Gust (km/h)",
+            line=dict(color='orange', dash='dot')
+        ))
+
+    fig.update_layout(
+        title="Wind Speed and Gust (Multi-Day)",
+        xaxis_title="Time",
+        yaxis_title="km/h",
+        template="plotly_white",
+        xaxis=dict(rangeslider=dict(visible=True), type="date")
+    )
+    return fig
+
+def create_daily_wind_direction_plot():
+    df = create_wundergrounddays_dataframe()
+    fig = go.Figure()
+
+    if not df.empty:
+        wind_dir = df["wind_direction"].str.replace("°", "").astype(float)
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=wind_dir,
+            mode='markers',
+            name="Wind Direction (°)",
+            marker=dict(size=4, color='purple')
+        ))
+
+    fig.update_layout(
+        title="Wind Direction (Multi-Day)",
+        xaxis_title="Time",
+        yaxis=dict(
+            title="Direction",
+            tickmode='array',
+            tickvals=[0, 90, 180, 270, 360],
+            ticktext=["N", "E", "S", "W", "N"]
+        ),
+        template="plotly_white",
+        xaxis=dict(rangeslider=dict(visible=True), type="date")
+    )
+    return fig
+
+def create_daily_precipitation_plot():
+    df = create_wundergrounddays_dataframe()
+    fig = go.Figure()
+
+    if not df.empty:
+        fig.add_trace(go.Bar(
+            x=df["observation_time"],
+            y=df["precipitation"],
+            name="Precipitation (mm)",
+            marker=dict(color='blue')
+        ))
+
+    fig.update_layout(
+        title="Precipitation (Multi-Day)",
+        xaxis_title="Time",
+        yaxis_title="mm",
+        template="plotly_white",
+        xaxis=dict(rangeslider=dict(visible=True), type="date")
+    )
+    return fig
+
+def create_daily_pressure_plot():
+    df = create_wundergrounddays_dataframe()
+    fig = go.Figure()
+
+    if not df.empty:
+        fig.add_trace(go.Scatter(
+            x=df["observation_time"],
+            y=df["pressure"],
+            mode='lines+markers',
+            name="Pressure (hPa)",
+            line=dict(color='black')
+        ))
+
+    fig.update_layout(
+        title="Pressure (Multi-Day)",
+        xaxis_title="Time",
+        yaxis_title="hPa",
+        template="plotly_white",
+        xaxis=dict(rangeslider=dict(visible=True), type="date")
+    )
+    return fig

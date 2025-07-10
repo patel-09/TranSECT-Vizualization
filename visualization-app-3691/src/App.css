@@ -135,6 +135,10 @@
   margin-bottom: 20px;
 }
 
+.full-width {
+  grid-column: span 3;
+}
+
 .visualization-items-container {
   display: grid;
   gap: 30px;

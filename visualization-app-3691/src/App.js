@@ -10,7 +10,8 @@ const categories = {
   mapping: "Spatial and Density Mapping",
   meteorlogicalEnv: "Meterological and Environmental",
   Pollution: "Environmental Impact / Pollution",
-  Additional: "Additional Visualizations"
+  Additional: "Additional Visualizations",
+  Daily: "Daily Visualizations"
 }
  
 /*
@@ -172,10 +173,6 @@ function App() {
             <h2 className="visualization-category-title">Meteorological and Environmental</h2>
             <div className="visualization-items-container">
               <div className="visualization-item">
-                <h2>Temperature Trends</h2>
-                <PlotDisplay plotType="time" />
-              </div>
-              <div className="visualization-item">
                 <h2>Wind Direction Analysis</h2>
                 <PlotDisplay plotType="rose" />
               </div>
@@ -232,6 +229,35 @@ function App() {
             <PlotDisplay plotType="beach_profile_heatmap_api" />
           </div>
         </div>
+
+        {/* Daily Visualizations */}
+        {(filterKeyword === "All" || filterKeyword === categories.Daily) && (
+          <div className="visualization-category">
+            <h2 className="visualization-category-title">Daily Visualizations</h2>
+            <div className="visualization-items-container">
+              <div className="visualization-item full-width">
+                <h2>Daily Dew Point Table</h2>
+                <PlotDisplay plotType="daily_dew_point" />
+              </div>
+              <div className="visualization-item full-width">
+                <h2>Daily Wind Speed Table</h2>
+                <PlotDisplay plotType="daily_wind_speed" />
+              </div>
+              <div className="visualization-item full-width">
+                <h2>Daily Wind Direction Table</h2>
+                <PlotDisplay plotType="daily_wind_direction" />
+              </div>
+              <div className="visualization-item full-width">
+                <h2>Daily Precipitation Table</h2>
+                <PlotDisplay plotType="daily_precipitation" />
+              </div>
+              <div className="visualization-item full-width">
+                <h2>Daily Pressure Table</h2>
+                <PlotDisplay plotType="daily_pressure" />
+              </div>
+            </div>
+          </div>
+        )}
       </section>
  
       <footer className="app-footer">

@@ -35,6 +35,11 @@ from visualisation_scripts.visualization_functions import (
     create_beach_profile_heatmap_from_api,
     create_beach_profile_interactive_map,
     create_beach_profile_line_plot,
+    create_daily_dew_point_plot,
+    create_daily_wind_speed_plot,
+    create_daily_wind_direction_plot,
+    create_daily_precipitation_plot,
+    create_daily_pressure_plot
 )
 
 @app.route('/plots/scatter', methods=['GET'])
@@ -273,6 +278,58 @@ def get_beach_profile_line():
     except Exception as e:
         print(f"Error creating multi-line profile plot: {str(e)}")
         return jsonify({"error": str(e)}), 500
+    
+
+@app.route('/plots/daily_dew_point', methods=['GET'])
+def get_daily_dew_point_plot():
+    try:
+        fig = create_daily_dew_point_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating daily dew point plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/daily_wind_speed', methods=['GET'])
+def get_daily_wind_speed_plot():
+    try:
+        fig = create_daily_wind_speed_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating daily wind speed plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/daily_wind_direction', methods=['GET'])
+def get_daily_wind_direction_plot():
+    try:
+        fig = create_daily_wind_direction_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating daily wind direction plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/daily_precipitation', methods=['GET'])
+def get_daily_precipitation_plot():
+    try:
+        fig = create_daily_precipitation_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating daily precipitation plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/plots/daily_pressure', methods=['GET'])
+def get_daily_pressure_plot():
+    try:
+        fig = create_daily_pressure_plot()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating daily pressure plot: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+
 
 @app.route('/')
 def index():

@@ -172,10 +172,6 @@ function App() {
             <h2 className="visualization-category-title">Meteorological and Environmental</h2>
             <div className="visualization-items-container">
               <div className="visualization-item">
-                <h2>Temperature Trends</h2>
-                <PlotDisplay plotType="time" />
-              </div>
-              <div className="visualization-item">
                 <h2>Wind Direction Analysis</h2>
                 <PlotDisplay plotType="rose" />
               </div>

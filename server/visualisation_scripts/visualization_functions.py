@@ -569,30 +569,6 @@ def create_density_map():
 
     return fig
 
-def create_time_plot():
-    """Creates an interactive temperature and dew point plot"""
-    try:
-        file_path = os.path.join(os.path.dirname(__file__), "..", "data", "Date_Timeplot.csv")
-        df = pd.read_csv(file_path)
-        df["Time"] = pd.to_datetime(df["Time"], format="%I:%M %p")
-
-        for col in ["Temperature(C)", "Dew Point (C)"]:
-            df[col] = df[col].str.replace("°C", "").astype(float)
-
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=df["Time"], y=df["Temperature(C)"], name="Temperature (°C)", mode='lines+markers'))
-        fig.add_trace(go.Scatter(x=df["Time"], y=df["Dew Point (C)"], name="Dew Point (°C)", mode='lines+markers'))
-
-        fig.update_layout(
-            xaxis_title="Time of Day",
-            yaxis_title="Temperature (°C) / Dew Point (°C)",
-            hovermode='x unified',
-            height=f
-        )
-        return fig
-    except Exception as e:
-        print(f"Error creating time plot: {str(e)}")
-        raise
 
 def create_text_table():
     """Creates an interactive visualization of the text table data"""

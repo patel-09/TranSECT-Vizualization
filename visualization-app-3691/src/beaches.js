@@ -4,7 +4,8 @@ import PlotDisplay from "./components/PlotDisplay";
 import Header from "./components/Header";
 
 const BeachPage = () => {
-  const [beachName] = useState("[Beach Name]");
+  //Hard code Beach name until frontend filtering is implemented
+  const [beachName] = useState("Moose Head Beach");
   const [coordinates] = useState("[Coordinates]");
   const [lastSurveyDate] = useState("[Date]");
   const [wavesData, setWavesData] = useState(null);

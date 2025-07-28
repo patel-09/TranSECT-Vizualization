@@ -11,8 +11,13 @@ from scipy.interpolate import make_interp_spline
 from plotly.subplots import make_subplots
 import requests
 import streamlit as st
+from dotenv import load_dotenv
+import os
 
+# Loading api_url through .env file
+load_dotenv()
 
+api_url = os.getenv("API_URL")
 
 # Define file path dynamically
 csv_path = os.path.join(os.path.dirname(__file__),  "..", "data", "General List (CSES-NS-Summary-Evaluations).csv")   
@@ -35,7 +40,7 @@ def validate_dataframe(required_columns):
 
 def create_beach_profile_dataframe():
     try:
-        url = "http://localhost:5000/api/beach_profile"
+        url = f"{api_url}/beach_profile"
         response = requests.get(url)
         response .raise_for_status()
  
@@ -124,7 +129,7 @@ def create_litter_histogram():
 
 def create_wundergroundHours_dataframe():
     try:
-        url = "http://localhost:5000/api/wunderground_hour"
+        url = f"{api_url}/wunderground_hour"
         response = requests.get(url)
         response .raise_for_status()
 
@@ -867,7 +872,7 @@ def validate_dataframe(required_columns):
 @st.cache_data(ttl=3600)
 def create_cocorahs_dataframe():
     try:
-        url = "http://localhost:5000/api/cocorahs"
+        url = f"{api_url}/cocorahs"
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         raw_data = response.json()
@@ -1061,15 +1066,20 @@ def create_beach_profile_interactive_map():
         print(f"Error creating interactive map: {str(e)}")
         raise
  
-def create_beach_profile_line_plot():
+ # Hard coded parameter, remove when front end filter is created to fetch graphs with query param
+def create_beach_profile_line_plot(beach_filter = "Moose Head Beach"):
     try:
         df = create_beach_profile_dataframe()
         if df.empty:
             raise ValueError("No data available.")
  
+
+        df_filtered = df[df["beach"] == beach_filter]
+        if df_filtered.empty:
+            raise ValueError(f"No profile data found for beach: {beach_filter}")
         fig = go.Figure()
  
-        for idx, row in df.iterrows():
+        for idx, row in df_filtered.iterrows():
             beach_name = row.get("beach", f"Beach {idx+1}")
             profile = row.get("profile_data", [])
             points = [point.get("point", i) for i, point in enumerate(profile) if isinstance(point, dict)]
@@ -1099,7 +1109,7 @@ def create_beach_profile_line_plot():
 @st.cache_data(ttl=3600)
 def create_wundergrounddays_dataframe():
     try:
-        url = "http://localhost:5000/api/wunderground_day"
+        url = f"{api_url}/wunderground_day"
         response = requests.get(url, timeout=10)
         response.raise_for_status()
 

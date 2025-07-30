@@ -127,6 +127,7 @@ def create_litter_histogram():
         print(f"Error in create_litter_histogram: {str(e)}")
         raise
 
+@st.cache_data(ttl=3600)
 def create_wundergroundHours_dataframe():
     try:
         url = f"{api_url}/wunderground_hour"

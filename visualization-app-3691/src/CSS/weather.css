@@ -1,12 +1,11 @@
 .weather-header-container {
   background-color: white;
-  padding: 2rem 1rem;
+  padding: 1.4rem 0rem;
   font-family: Arial, sans-serif;
 }
 
 .station-details {
-  max-width: 900px;
-  margin: 1rem auto 2rem;
+  margin-top: 2rem;
   padding: 1rem;
   background: #f9f9f9;
   border-left: 5px solid #125c77;
@@ -42,7 +41,6 @@
 
 .weather-section,
 .historical-section {
-  max-width: 1200px;
   margin: 0 auto;
   padding: 1rem;
 }

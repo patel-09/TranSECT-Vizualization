@@ -1,5 +1,11 @@
-/* App.css */
+body {
+  background-color: white;
+  margin: 0;
+  padding: 0;
+}
 
+/* App.css */
+/* 
 .app-container {
   font-family: 'Arial', sans-serif !important;
   display: flex;
@@ -135,28 +141,31 @@
   margin-bottom: 20px;
 }
 
+.full-width {
+  grid-column: span 3;
+}
+
 .visualization-items-container {
   display: grid;
   gap: 30px;
-  /* Default: show 3 columns */
+
   grid-template-columns: repeat(3, 1fr);
 }
 
-/* Medium screens: show 2 columns */
+
 @media (max-width: 1800px) {
   .visualization-items-container {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Small screens: show 1 column */
 @media (max-width: 1168px) {
   .visualization-items-container {
     grid-template-columns: repeat(1, 1fr);
   }
 }
 
-/* Keyframe animation for hover effect */
+/* Keyframe animation for hover effect 
 @keyframes pulseZoom {
   
   50% { transform: scale(1.05); }
@@ -191,4 +200,4 @@
   font-size: 0.9rem;
   position: relative;
   z-index: 1;
-}
+}*/

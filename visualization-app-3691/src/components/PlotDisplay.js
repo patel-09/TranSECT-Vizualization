@@ -41,7 +41,15 @@ function PlotDisplay({ plotType }) {
             layout={{
                 ...plotData.layout,
                 autosize: true,
-                margin: { t: 40, b: 40, l: 40, r: 20 },
+                margin: { t: 80, b: 40, l: 40, r: 20 }, 
+                title: {
+                    ...plotData.layout?.title,
+                    y: 0.9, 
+                    font: {
+                        ...plotData.layout?.title?.font,
+                        size: 22 // 
+                    }
+                }
             }}
             config={{
                 responsive: true,

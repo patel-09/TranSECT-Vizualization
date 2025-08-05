@@ -277,6 +277,82 @@ def create_snowpack_depth_trend_chart():
     fig.update_traces(mode="lines+markers")
     return fig
 
+def create_precipitation_trend_chart():
+    df = create_cocorahs_dataframe()
+    need = {"precipitation", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
+
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)["precipitation"]
+               .sum()  # total daily precipitation
+               .reset_index()
+               .rename(columns={"date": "obs_date"}))
+
+    fig = px.line(
+        daily,
+        x="obs_date",
+        y="precipitation",
+        markers=True,
+        labels={
+            "obs_date": "Date",
+            "precipitation": "Precipitation (mm)"
+        },
+        title="Daily Precipitation Trend"
+    )
+    fig.update_traces(mode="lines+markers")
+    return fig
+
+def create_snowfall_trend_chart():
+    df = create_cocorahs_dataframe()
+    need = {"snowfall_24hr", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
+
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)["snowfall_24hr"]
+               .sum()  # total snowfall for the day
+               .reset_index()
+               .rename(columns={"date": "obs_date"}))
+
+    fig = px.line(
+        daily,
+        x="obs_date",
+        y="snowfall_24hr",
+        markers=True,
+        labels={
+            "obs_date": "Date",
+            "snowfall_24hr": "Snowfall (cm)"
+        },
+        title="Daily Snowfall Trend"
+    )
+    fig.update_traces(mode="lines+markers")
+    return fig
+
+def create_snowpack_density_trend_chart():
+    df = create_cocorahs_dataframe()
+    need = {"snowpack_density", "date"}
+    if df.empty or not need.issubset(df.columns):
+        raise ValueError(f"Dataset missing {need - set(df.columns)}")
+
+    daily = (df.groupby(pd.to_datetime(df["date"]).dt.date)["snowpack_density"]
+               .mean()  # average density for the day
+               .reset_index()
+               .rename(columns={"date": "obs_date"}))
+
+    fig = px.line(
+        daily,
+        x="obs_date",
+        y="snowpack_density",
+        markers=True,
+        labels={
+            "obs_date": "Date",
+            "snowpack_density": "Snowpack Density (kg/m³)"
+        },
+        title="Snowpack Density Trend"
+    )
+    fig.update_traces(mode="lines+markers")
+    return fig
+
+
 def create_beach_profile_heatmap_from_api():
     try:
         df = create_beach_profile_dataframe()

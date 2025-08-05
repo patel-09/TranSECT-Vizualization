@@ -61,7 +61,10 @@ const WeatherHeader = () => {
         <h3 className="sub-title">Manual Weather Station</h3>
         {(graphsManual.length > 0 ? graphsManual : [
           "precip-vs-snow",
-          "snowpack-depth"
+          "snowpack-depth",
+          "precipitation",
+          "snowfall-trend",
+          "snowpack-density"
         ]).map((type, idx) => (
           <div key={idx} className="graph-placeholder">
             {typeof type === "string" ? <PlotDisplay plotType={type} /> : type}

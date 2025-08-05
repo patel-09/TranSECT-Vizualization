@@ -22,7 +22,10 @@ from visualisation_scripts.visualization_functions import (
     create_daily_wind_speed_plot,
     create_daily_wind_direction_plot,
     create_daily_precipitation_plot,
-    create_daily_pressure_plot
+    create_daily_pressure_plot,
+    create_precipitation_trend_chart,
+    create_snowfall_trend_chart,
+    create_snowpack_density_trend_chart
 )
 
     
@@ -55,6 +58,36 @@ def get_cocorahs_snowpack_chart():
         return jsonify(graphJSON)
     except Exception as e:
         print(f"Error creating CoCoRaHS SLR chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/precipitation', methods=['GET'])
+def get_cocorahs_precipitation_chart():
+    try:
+        fig = create_precipitation_trend_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS precipitation chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/snowfall-trend', methods=['GET'])
+def get_cocorahs_snowfall_chart():
+    try:
+        fig = create_snowfall_trend_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS snowfall chart: {str(e)}")
+        return jsonify({"error": str(e)}), 500
+    
+@app.route('/plots/snowpack-density', methods=['GET'])
+def get_cocorahs_snowpack_density_chart():
+    try:
+        fig = create_snowpack_density_trend_chart()
+        graphJSON = json.dumps(fig, cls=plotly.utils.PlotlyJSONEncoder)
+        return jsonify(graphJSON)
+    except Exception as e:
+        print(f"Error creating CoCoRaHS snowpack density chart: {str(e)}")
         return jsonify({"error": str(e)}), 500
     
 @app.route('/plots/beach_profile_heatmap_api', methods=['GET'])

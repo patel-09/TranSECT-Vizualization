@@ -1,119 +1,115 @@
 .beach-page-container {
   background-color: white;
-  padding: 20px 0;
-}
-.beach-details {
-  margin-top: 20px;
-  padding: 0 20px;
-}
-
-.beach-details h2 {
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.beach-details p {
-  font-size: 14px;
-  margin-top: 5px;
-}
-
-.map-placeholder {
-  margin: 20px;
-  border: 1px solid #ccc;
-  background-color: #f9f9f9;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.section-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 0 20px;
-}
-
-.section-box {
-  flex: 1 1 45%;
-  min-width: 320px;
-  margin: 10px;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 10px;
-  box-sizing: border-box;
-}
-
-.section-box h3 {
-  font-size: 16px;
-  margin-bottom: 5px;
-}
-
-.section-box p {
-  font-size: 12px;
-  margin-bottom: 10px;
-}
-.plot-box {
-  width: 100%;
-  height: 400px;
-}
-
-.beach-page-container {
-  background-color: white;
-  padding: 20px 0;
+  padding: 1.4rem 0rem;
+  font-family: Arial, sans-serif;
 }
 
 .beach-details {
-  margin-top: 20px;
-  padding: 0 20px;
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-left: 5px solid #125c77;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
 }
 
-.beach-details h2 {
-  font-size: 18px;
-  font-weight: bold;
+.section-heading h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #125c77;
 }
 
 .beach-details p {
-  font-size: 14px;
-  margin-top: 5px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
   font-weight: bold;
+  color: #125c77;
+  margin: 2rem 0 1rem;
+}
+
+.sub-title {
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-top: 1.5rem;
+  color: #125c77;
 }
 
 .waves-currents-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
 }
 
 .section-box {
-  flex: 1;
-  min-width: 300px;
-  margin: 10px;
+  background: #f5f8fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
 
 .section-box h3 {
-  font-size: 18px;
-  margin-bottom: 5px;
-  color: #b30000;
+  font-size: 1.1rem;
+  color: #125c77;
+  margin-bottom: 0.75rem;
 }
 
 .section-box p {
-  font-size: 12px;
-  margin-bottom: 10px;
-  font-weight: bold;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
 }
 
-.placeholder-box {
+.placeholder-box,
+.map-placeholder,
+.plot-box-map {
   background-color: #f0f0f0;
-  height: 200px;
-  border: 1px dashed #ccc;
+  border: 2px dashed #ccc;
+  height: 400px;   /* updated height */
+  width: 800px;    /* updated width */
+  margin: 1rem auto; /* vertical margin and horizontally center */
   display: flex;
   align-items: center;
   justify-content: center;
-  color: gray;
   font-style: italic;
+  color: gray;
+  border-radius: 6px;
+  padding: 1rem;
 }
+
+
+
+
+.box-row {
+  display: flex;
+  justify-content: center; /* center the row horizontally */
+  gap: 20px; /* space between boxes */
+  padding: 1rem 0;
+  flex-wrap: wrap; /* allow wrapping on smaller screens */
+}
+
+.box {
+  flex: 0 0 auto; /* prevent flex-grow and shrink */
+  width: 600px;   /* fixed width */
+}
+
+.plot-box {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  height: 400px;   /* fixed height */
+  width: 600px;    /* fixed width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  margin: 0 auto; /* center within .box if needed */
+}
+
 
 .vegetation-section {
   padding: 20px;
@@ -123,7 +119,7 @@
   font-size: 18px;
   font-weight: bold;
   margin-top: 20px;
-  color: #b30000;
+  color: #125c77;
 }
 
 .vegetation-section p {

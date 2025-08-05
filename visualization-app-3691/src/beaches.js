@@ -11,11 +11,18 @@ const BeachPage = () => {
   const [wavesData, setWavesData] = useState(null);
   const [currentsData, setCurrentsData] = useState(null);
   const [vegetationData, setVegetationData] = useState([]);
+  const [stationName] = useState("[Station Name]");
 
   return (
     <div className="beach-page-container">
       <Header title="ESCOM BEACH DATA VISUALIZATION TOOL" />
-
+      <section className="station-details">
+        <h2>Station Overview</h2>
+        <p>
+          <strong>Station:</strong> <span>{stationName}</span><br />
+          <strong>Coordinates:</strong> <span>{coordinates}</span><br />
+        </p>
+      </section>
       <div className="beach-section">
         <h2 className="section-title">
           BEACH: <span>{beachName}</span>

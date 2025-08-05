@@ -6,8 +6,6 @@ import PlotDisplay from "./components/PlotDisplay";
 const WeatherHeader = () => {
   const [stationName] = useState("[Station Name]");
   const [coordinates] = useState("[Coordinates]");
-  const [pwsReference] = useState("[PWS Reference]");
-  const [cocoRahsUser] = useState("[CoCoRaHS User]");
   const [realTimeData] = useState(null);
   const [graphsAuto] = useState([]);
   const [graphsManual] = useState([]);
@@ -21,7 +19,6 @@ const WeatherHeader = () => {
         <p>
           <strong>Station:</strong> <span>{stationName}</span><br />
           <strong>Coordinates:</strong> <span>{coordinates}</span><br />
-          <strong>PWS Ref:</strong> <span>{pwsReference}</span> • <strong>CoCoRaHS User:</strong> <span>{cocoRahsUser}</span>
         </p>
       </section>
 
@@ -30,13 +27,13 @@ const WeatherHeader = () => {
         <div className="weather-content">
           <div className="weather-box">
             <h3>Current Conditions</h3>
-            <div className="placeholder-box">
+            <div className="graph-placeholder">
               {realTimeData ?? "Live data coming soon..."}
             </div>
           </div>
           <div className="weather-box">
             <h3>Station Map</h3>
-            <div className="placeholder-box">
+            <div className="plot-box-map">
               <PlotDisplay plotType="beach_profile_map" />
             </div>
           </div>

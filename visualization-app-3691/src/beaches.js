@@ -11,62 +11,68 @@ const BeachPage = () => {
   const [wavesData, setWavesData] = useState(null);
   const [currentsData, setCurrentsData] = useState(null);
   const [vegetationData, setVegetationData] = useState([]);
+  const [stationName] = useState("[Station Name]");
 
   return (
     <div className="beach-page-container">
       <Header title="ESCOM BEACH DATA VISUALIZATION TOOL" />
-      <div className="beach-details">
-        <h2>
+      <section className="station-details">
+        <h2>Station Overview</h2>
+        <p>
+          <strong>Station:</strong> <span>{stationName}</span><br />
+          <strong>Coordinates:</strong> <span>{coordinates}</span><br />
+        </p>
+      </section>
+      <div className="beach-section">
+        <h2 className="section-title">
           BEACH: <span>{beachName}</span>
         </h2>
-        <p>
-          Coordinates: <span>{coordinates}</span>
-        </p>
       </div>
 
-      <div className="map-placeholder">
-        <div className="plot-box">
+      {/* MAP DISPLAY */}
+      <div className="box-container">
+        <div className="plot-box-map">
           <PlotDisplay plotType="beach_profile_map" />
         </div>
       </div>
 
-      <div className="section-row">
-        <div className="section-box">
-          <h3 style={{ color: "darkblue" }}>BEACH PROFILE</h3>
+      {/* PROFILE & GRANULOMETRY */}
+      <div className="box-row">
+        <div className="box">
+          <h3 className="section-heading">BEACH PROFILE</h3>
           <div className="plot-box">
             <PlotDisplay plotType="beach_profile_line" />
           </div>
         </div>
-        <div className="section-box">
-          <h3 style={{ color: "#b30000" }}>GRANULOMETRY</h3>
+        <div className="box">
+          <h3 className="section-heading">GRANULOMETRY</h3>
           <div className="plot-box">[Placeholder]</div>
         </div>
       </div>
 
-      <div className="section-row">
-        <div className="section-box">
-          <h3 style={{ color: "#b30000" }}>COASTAL SCENERY</h3>
+      {/* SCENERY & COASTLINE */}
+      <div className="box-row">
+        <div className="box">
+          <h3 className="section-heading">COASTAL SCENERY</h3>
           <div className="plot-box">[Placeholder]</div>
         </div>
-        <div className="section-box">
-          <h3 style={{ color: "#b30000" }}>COASTLINE EVOLUTION</h3>
+        <div className="box">
+          <h3 className="section-heading">COASTLINE EVOLUTION</h3>
           <div className="plot-box">[Placeholder]</div>
         </div>
       </div>
 
-      {/* WAVES AND CURRENTS */}
-      <div className="waves-currents-row">
-        <div className="section-box">
-          <h3>WAVES</h3>
-          <p>Last survey: {lastSurveyDate}</p>
-          <div className="placeholder-box">
+      {/* WAVES & CURRENTS */}
+      <div className="box-row waves-currents-row">
+        <div className="box">
+          <h3 className="section-heading">WAVES</h3>
+          <div className="plot-box">
             {wavesData ? wavesData : "[Waves chart placeholder]"}
           </div>
         </div>
-        <div className="section-box">
-          <h3>CURRENTS</h3>
-          <p>Last survey: {lastSurveyDate}</p>
-          <div className="placeholder-box">
+        <div className="box">
+          <h3 className="section-heading">CURRENTS</h3>
+          <div className="plot-box">
             {currentsData ? currentsData : "[Currents data placeholder]"}
           </div>
         </div>
@@ -75,7 +81,6 @@ const BeachPage = () => {
       {/* BEACH VEGETATION */}
       <div className="vegetation-section">
         <h3>BEACH VEGETATION</h3>
-        <p>Last survey: {lastSurveyDate}</p>
         <div className="legend">
           <span className="legend-item native">Native</span>
           <span className="legend-item exotic">Exotic</span>

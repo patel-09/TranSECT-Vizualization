@@ -83,3 +83,19 @@
   height: 400px;
   margin: 1rem 0;
 }
+
+.plot-box-map {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  border-radius: 6px;       /* matches Weather */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: gray;
+  padding: 1rem;
+  width: 95%;
+  height: 400px;  
+  max-width:1000px;
+  margin: 1rem 0;
+}

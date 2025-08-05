@@ -1,0 +1,101 @@
+.weather-header-container {
+  background-color: white;
+  padding: 1.4rem 0rem;
+  font-family: Arial, sans-serif;
+}
+
+.station-details {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-left: 5px solid #125c77;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.station-details h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #125c77;
+}
+
+.station-details p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #125c77;
+  margin: 2rem 0 1rem;
+}
+
+.sub-title {
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-top: 1.5rem;
+  color: #333;
+}
+
+.weather-section,
+.historical-section {
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.weather-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.weather-box {
+  background: #f5f8fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.weather-box h3 {
+  font-size: 1.1rem;
+  color: #125c77;
+  margin-bottom: 0.75rem;
+}
+
+.placeholder-box,
+.graph-placeholder {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: gray;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.graph-placeholder {
+  height: 400px;
+  margin: 1rem 0;
+}
+
+.plot-box-map {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  border-radius: 6px;       /* matches Weather */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: gray;
+  padding: 1rem;
+  width: 95%;
+  height: 400px;  
+  max-width:1000px;
+  margin: 1rem 0;
+}

@@ -1,0 +1,220 @@
+.beach-page-container {
+  background-color: white;
+  padding: 1.4rem 0rem;
+  font-family: Arial, sans-serif;
+}
+
+.beach-details {
+  margin-top: 2rem;
+  padding: 1rem;
+  background: #f9f9f9;
+  border-left: 5px solid #125c77;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.section-heading h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #125c77;
+}
+
+.beach-details p {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #125c77;
+  margin: 2rem 0 1rem;
+}
+
+.sub-title {
+  text-align: center;
+  font-size: 1.1rem;
+  font-style: italic;
+  margin-top: 1.5rem;
+  color: #125c77;
+}
+
+.waves-currents-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.section-box {
+  background: #f5f8fa;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.section-box h3 {
+  font-size: 1.1rem;
+  color: #125c77;
+  margin-bottom: 0.75rem;
+}
+
+.section-box p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.placeholder-box,
+.map-placeholder {
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  height: 400px;   /* updated height */
+  width: 800px;    /* updated width */
+  margin: 1rem auto; /* vertical margin and horizontally center */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: gray;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.box-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 2200px; 
+  margin: 0 auto;
+  padding: 0; 
+}
+
+
+.box-row {
+  display: flex;
+  justify-content: center;
+  gap: 3.5rem;
+  padding: 1rem;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
+
+
+.box {
+  flex: 1;
+  min-width: 400px;
+  max-width: 48%;
+  margin: 0;
+  background: #fff;
+}
+
+.plot-box{
+  background-color: #f0f0f0;
+  border: 2px dashed #ccc;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: gray;
+  padding: 1rem;
+  width: 100%;
+  height: 400px;  
+  max-width:2200px;
+  margin: 1rem auto;
+}
+/* Restore the wide centered map */
+.plot-box-map {
+  width: 100%;
+  max-width: 2200px !important;
+  margin: 1rem 0; 
+}
+
+
+
+.vegetation-section {
+  padding: 20px;
+}
+
+.vegetation-section h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 20px;
+  color: #125c77;
+}
+
+.vegetation-section p {
+  font-size: 12px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.legend {
+  margin-bottom: 10px;
+}
+
+.legend-item {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 15px;
+  color: white;
+}
+
+.legend-item.native {
+  background-color: #1f78b4;
+}
+
+.legend-item.exotic {
+  background-color: #e66101;
+}
+
+.legend-item.invasive {
+  background-color: #a31c64;
+}
+
+.species-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center; /* center the grid */
+}
+
+.species-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px; /* updated width */
+  background-color: transparent;
+}
+
+.species-image-placeholder {
+  width: 200px; /* updated width */
+  height: 180px; /* updated height */
+  background-color: #c4c4c4;
+  border: 1px dashed #999;
+}
+
+.species-label {
+  margin-top: 4px;
+  width: 100%;
+  text-align: center;
+  padding: 5px 0;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.species-card.native .species-label {
+  background-color: #1f78b4;
+}
+
+.species-card.exotic .species-label {
+  background-color: #e66101;
+}
+
+.species-card.invasive .species-label {
+  background-color: #a31c64;
+}
